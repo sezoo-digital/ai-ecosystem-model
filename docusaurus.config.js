@@ -30,6 +30,27 @@ const config = {
   },
   themes: ['@docusaurus/theme-mermaid'],
 
+  plugins: [
+    function disableWebpackDevServerClientPlugin() {
+      return {
+        name: 'disable-webpack-dev-server-client',
+        configureWebpack(_config, isServer) {
+          if (isServer || process.env.NODE_ENV === 'production') {
+            return {};
+          }
+          return {
+            devServer: {
+              hot: false,
+              liveReload: false,
+              webSocketServer: false,
+              client: false,
+            },
+          };
+        },
+      };
+    },
+  ],
+
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -120,7 +141,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Sezoo. Content licensed under <a href="/licence" style="color: var(--sezoo-brand-blue); text-decoration: underline;">CC BY-SA 4.0</a>. Code under MIT.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Sezoo. Content licensed under <a href="/license" style="color: var(--sezoo-brand-blue); text-decoration: underline;">CC BY-SA 4.0</a>. Code under MIT.`,
       },
       prism: {
         theme: prismThemes.github,
