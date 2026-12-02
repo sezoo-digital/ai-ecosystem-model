@@ -2,7 +2,7 @@
     "$defs": {
         "AnyObject": {
             "additionalProperties": true,
-            "description": "Unconstrained dictionary for dynamic node properties, styles, and taxonomies.",
+            "description": "Unconstrained commentary dictionary for node-specific notes. Promote a key to a typed slot as soon as two nodes share it and a query needs it.",
             "title": "AnyObject",
             "type": [
                 "null",
@@ -12,10 +12,30 @@
                 "string"
             ]
         },
+        "CardinalityUnitEnum": {
+            "description": "",
+            "enum": [
+                "jurisdictions",
+                "entities",
+                "clusters",
+                "instances",
+                "model_families",
+                "invocations_per_year",
+                "natural_persons"
+            ],
+            "title": "CardinalityUnitEnum",
+            "type": "string"
+        },
         "Cluster": {
             "additionalProperties": false,
-            "description": "Functional or organizational grouping boundary.",
+            "description": "Functional or value-chain boundary (layout and grouping only; carries no semantics).",
             "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "id": {
                     "type": "string"
                 },
@@ -32,19 +52,39 @@
             "title": "Cluster",
             "type": "object"
         },
+        "ConfidenceEnum": {
+            "description": "",
+            "enum": [
+                "high",
+                "medium",
+                "low"
+            ],
+            "title": "ConfidenceEnum",
+            "type": "string"
+        },
+        "DelayEnum": {
+            "description": "",
+            "enum": [
+                "immediate",
+                "months",
+                "years"
+            ],
+            "title": "DelayEnum",
+            "type": "string"
+        },
         "DirectionEnum": {
             "description": "",
             "enum": [
-                "TB",
-                "LR",
-                "BT",
-                "RL"
+                "tb",
+                "lr",
+                "bt",
+                "rl"
             ],
             "title": "DirectionEnum",
             "type": "string"
         },
         "DomainEnum": {
-            "description": "",
+            "description": "Node-level lens. Edge domains are derived from relation_kind (see its 'domains' annotation).",
             "enum": [
                 "economic",
                 "technical",
@@ -75,6 +115,24 @@
                         "null"
                     ]
                 },
+                "frames": {
+                    "items": {
+                        "$ref": "#/$defs/VsmFrame"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "loops": {
+                    "items": {
+                        "$ref": "#/$defs/Loop"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "metadata": {
                     "anyOf": [
                         {
@@ -94,26 +152,6 @@
                         "null"
                     ]
                 },
-                "styles": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/AnyObject"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ]
-                },
-                "taxonomies": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/AnyObject"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ]
-                },
                 "views": {
                     "items": {
                         "$ref": "#/$defs/View"
@@ -129,16 +167,298 @@
         },
         "Edge": {
             "additionalProperties": false,
-            "description": "Directed relationship, financial flow, protocol call, or liability boundary.",
-            "properties": {
-                "domains": {
-                    "items": {
-                        "$ref": "#/$defs/DomainEnum"
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "relation_kind": {
+                                "const": "protocol_call"
+                            }
+                        },
+                        "required": [
+                            "relation_kind"
+                        ]
                     },
-                    "type": "array"
+                    "then": {
+                        "properties": {
+                            "protocol_plane": {}
+                        },
+                        "required": [
+                            "protocol_plane"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "relation_kind": {
+                                "enum": [
+                                    "commercial_flow",
+                                    "resource_supply",
+                                    "statutory_mandate",
+                                    "governance_control",
+                                    "liability_exposure",
+                                    "competitive_pressure",
+                                    "physical_constraint",
+                                    "adversarial_attack",
+                                    "impact",
+                                    "contractual_term",
+                                    "data_flow",
+                                    "algedonic_signal"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "relation_kind"
+                        ]
+                    },
+                    "then": {
+                        "not": {
+                            "required": [
+                                "protocol_plane"
+                            ]
+                        },
+                        "properties": {
+                            "protocol_plane": {}
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "relation_kind": {
+                                "enum": [
+                                    "statutory_mandate",
+                                    "governance_control",
+                                    "liability_exposure",
+                                    "physical_constraint",
+                                    "adversarial_attack",
+                                    "impact",
+                                    "data_flow",
+                                    "algedonic_signal"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "relation_kind"
+                        ]
+                    },
+                    "then": {
+                        "not": {
+                            "required": [
+                                "power_asymmetry",
+                                "switching_cost"
+                            ]
+                        },
+                        "properties": {
+                            "power_asymmetry": {},
+                            "switching_cost": {}
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "relation_kind": {
+                                "enum": [
+                                    "statutory_mandate",
+                                    "governance_control",
+                                    "contractual_term"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "relation_kind"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "normative_status": {}
+                        },
+                        "required": [
+                            "normative_status"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "relation_kind": {
+                                "enum": [
+                                    "commercial_flow",
+                                    "resource_supply",
+                                    "liability_exposure",
+                                    "competitive_pressure",
+                                    "physical_constraint",
+                                    "adversarial_attack",
+                                    "impact",
+                                    "protocol_call",
+                                    "data_flow",
+                                    "algedonic_signal"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "relation_kind"
+                        ]
+                    },
+                    "then": {
+                        "not": {
+                            "required": [
+                                "normative_status"
+                            ]
+                        },
+                        "properties": {
+                            "normative_status": {}
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "polarity": {
+                                "enum": [
+                                    "positive",
+                                    "negative"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "polarity"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "affects": {}
+                        },
+                        "required": [
+                            "affects"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "polarity": {
+                                "const": "neutral"
+                            }
+                        },
+                        "required": [
+                            "polarity"
+                        ]
+                    },
+                    "then": {
+                        "not": {
+                            "required": [
+                                "affects"
+                            ]
+                        },
+                        "properties": {
+                            "affects": {}
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "relation_kind": {
+                                "enum": [
+                                    "commercial_flow",
+                                    "resource_supply",
+                                    "competitive_pressure",
+                                    "physical_constraint",
+                                    "adversarial_attack",
+                                    "impact",
+                                    "liability_exposure",
+                                    "contractual_term"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "relation_kind"
+                        ]
+                    },
+                    "then": {
+                        "not": {
+                            "required": [
+                                "operational_evidence"
+                            ]
+                        },
+                        "properties": {
+                            "operational_evidence": {}
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "operational_evidence": {
+                                "const": "measured"
+                            }
+                        },
+                        "required": [
+                            "operational_evidence"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "sources": {
+                                "items": {},
+                                "type": "array"
+                            }
+                        },
+                        "required": [
+                            "sources"
+                        ]
+                    }
+                }
+            ],
+            "description": "Directed relationship: money, supply, mandate, control, liability, pressure, attack, protocol call, or data.",
+            "properties": {
+                "affects": {
+                    "description": "Name of the target-side state variable the edge acts on (e.g. 'lab margin'). Required for signed polarity.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "confidence": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ConfidenceEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Confidence in the node's or edge's quantitative or factual claims."
+                },
+                "delay": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DelayEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Typical lag between the source acting and the effect on the target. Record it on loop edges."
                 },
                 "from": {
                     "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "jurisdictions": {
+                    "description": "Legal or geographic regimes where this relationship is formally in force. If omitted, applies across all regimes common to both endpoints.",
+                    "items": {
+                        "$ref": "#/$defs/JurisdictionEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
                 },
                 "label": {
                     "type": [
@@ -146,41 +466,203 @@
                         "null"
                     ]
                 },
+                "normative_status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/NormativeStatusEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Normative force of a mandate, control or contract."
+                },
+                "operational_evidence": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/OperationalEvidenceEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Whether the channel is known to work in practice. Distinct from the edge existing (the mechanism is represented) and from normative_status (the mechanism has legal or contractual force). Absent means not assessed. A 'measured' value requires sources."
+                },
+                "polarity": {
+                    "$ref": "#/$defs/PolarityEnum"
+                },
+                "power_asymmetry": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PowerAsymmetryEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "protocol_plane": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ProtocolPlaneEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "relation_kind": {
+                    "$ref": "#/$defs/RelationKindEnum"
+                },
+                "sources": {
+                    "description": "Citations or URIs supporting the claims (prov:wasDerivedFrom).",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "switching_cost": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/SwitchingCostEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
                 "to": {
                     "type": "string"
-                },
-                "type": {
-                    "$ref": "#/$defs/EdgeTypeEnum"
                 }
             },
             "required": [
+                "id",
                 "from",
                 "to",
-                "domains",
-                "type"
+                "relation_kind",
+                "polarity"
             ],
             "title": "Edge",
             "type": "object"
         },
-        "EdgeTypeEnum": {
+        "EuAiActRoleEnum": {
             "description": "",
             "enum": [
-                "money",
-                "authority",
-                "governance_control",
-                "tension",
-                "disclaim",
-                "protocol",
-                "flow"
+                "provider_gpai",
+                "provider_system",
+                "deployer",
+                "importer",
+                "distributor",
+                "affected_subject"
             ],
-            "title": "EdgeTypeEnum",
+            "title": "EuAiActRoleEnum",
+            "type": "string"
+        },
+        "EvolutionStageEnum": {
+            "description": "",
+            "enum": [
+                "genesis",
+                "custom_built",
+                "product",
+                "commodity"
+            ],
+            "title": "EvolutionStageEnum",
+            "type": "string"
+        },
+        "JurisdictionEnum": {
+            "description": "",
+            "enum": [
+                "global",
+                "eu",
+                "us",
+                "china",
+                "uk",
+                "apac",
+                "multi_jurisdictional"
+            ],
+            "title": "JurisdictionEnum",
+            "type": "string"
+        },
+        "Loop": {
+            "additionalProperties": false,
+            "description": "Named feedback loop: an ordered, contiguous cycle of edges (each edge's to_node is the next edge's from_node; the last returns to the first from_node). The loop type is an analyst judgement; a parity check on edge polarities is only a sanity test.",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "key_variable": {
+                    "description": "The state variable a loop reinforces or stabilises.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "loop_edges": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "loop_type": {
+                    "$ref": "#/$defs/LoopTypeEnum"
+                }
+            },
+            "required": [
+                "id",
+                "loop_type",
+                "loop_edges"
+            ],
+            "title": "Loop",
+            "type": "object"
+        },
+        "LoopTypeEnum": {
+            "description": "",
+            "enum": [
+                "reinforcing",
+                "balancing"
+            ],
+            "title": "LoopTypeEnum",
             "type": "string"
         },
         "Metadata": {
             "additionalProperties": false,
             "description": "Model-level provenance and descriptive headers.",
             "properties": {
+                "as_of": {
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "provenance_note": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "schema_version": {
                     "type": [
                         "string",
                         "null"
@@ -202,12 +684,66 @@
             "title": "Metadata",
             "type": "object"
         },
+        "NistRmfFunctionEnum": {
+            "description": "",
+            "enum": [
+                "govern",
+                "map",
+                "measure",
+                "manage"
+            ],
+            "title": "NistRmfFunctionEnum",
+            "type": "string"
+        },
         "Node": {
             "additionalProperties": false,
-            "description": "Architectural archetype (system, authority, actor, or asset).",
+            "description": "Architectural archetype: an actor, institution, component, store, or commons. Forces and pressures (e.g. platform absorption) are modelled as edges, not nodes.",
+            "if": {
+                "properties": {
+                    "kind": {
+                        "enum": [
+                            "public_authority",
+                            "statutory_authority",
+                            "private_oversight_body",
+                            "person",
+                            "threat_actor"
+                        ]
+                    }
+                },
+                "required": [
+                    "kind"
+                ]
+            },
             "properties": {
+                "as_of": {
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "cardinality_log10_max": {
+                    "type": "number"
+                },
+                "cardinality_log10_min": {
+                    "type": "number"
+                },
+                "cardinality_unit": {
+                    "$ref": "#/$defs/CardinalityUnitEnum"
+                },
                 "cluster": {
                     "type": "string"
+                },
+                "confidence": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ConfidenceEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Confidence in the node's or edge's quantitative or factual claims."
                 },
                 "domains": {
                     "items": {
@@ -215,12 +751,54 @@
                     },
                     "type": "array"
                 },
+                "eu_ai_act_roles": {
+                    "items": {
+                        "$ref": "#/$defs/EuAiActRoleEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "evolution_stage": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EvolutionStageEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Wardley evolution stage of the node's dominant offering. Apply ONLY to value-chain components (things that are built, bought or consumed); leave unset for authorities, people and adversaries. Split a node only when an inquiry needs finer stages."
+                },
                 "id": {
                     "type": "string"
+                },
+                "jurisdictions": {
+                    "items": {
+                        "$ref": "#/$defs/JurisdictionEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "kind": {
+                    "$ref": "#/$defs/NodeKindEnum"
                 },
                 "label": {
                     "type": [
                         "string",
+                        "null"
+                    ]
+                },
+                "nist_functions": {
+                    "description": "Optional. Tag only organisation-level actors and controls that actually perform the function.",
+                    "items": {
+                        "$ref": "#/$defs/NistRmfFunctionEnum"
+                    },
+                    "type": [
+                        "array",
                         "null"
                     ]
                 },
@@ -234,8 +812,25 @@
                         }
                     ]
                 },
-                "shape": {
-                    "$ref": "#/$defs/ShapeEnum"
+                "regime_types": {
+                    "description": "Only meaningful for statutory authorities that bundle several regime types.",
+                    "items": {
+                        "$ref": "#/$defs/RegimeTypeEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "sources": {
+                    "description": "Citations or URIs supporting the claims (prov:wasDerivedFrom).",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
                 },
                 "sublabel": {
                     "type": [
@@ -248,35 +843,139 @@
                 "id",
                 "cluster",
                 "domains",
-                "shape"
+                "kind",
+                "cardinality_log10_min",
+                "cardinality_log10_max",
+                "cardinality_unit"
             ],
+            "then": {
+                "not": {
+                    "required": [
+                        "evolution_stage"
+                    ]
+                },
+                "properties": {
+                    "evolution_stage": {}
+                }
+            },
             "title": "Node",
             "type": "object"
         },
-        "ShapeEnum": {
+        "NodeKindEnum": {
             "description": "",
             "enum": [
-                "hexagon",
-                "circle",
-                "subproc",
-                "cylinder",
-                "stadium",
-                "rounded",
-                "rect"
+                "statutory_authority",
+                "public_authority",
+                "private_oversight_body",
+                "organisation",
+                "person",
+                "threat_actor",
+                "software_service",
+                "control_component",
+                "data_store",
+                "commons"
             ],
-            "title": "ShapeEnum",
+            "title": "NodeKindEnum",
+            "type": "string"
+        },
+        "NormativeStatusEnum": {
+            "description": "",
+            "enum": [
+                "binding",
+                "contractual",
+                "voluntary_standard",
+                "practice"
+            ],
+            "title": "NormativeStatusEnum",
+            "type": "string"
+        },
+        "OperationalEvidenceEnum": {
+            "description": "What is known about whether a channel works in practice, as distinct from whether it exists (the edge) or carries legal force (normative_status). An absent value means not assessed.",
+            "enum": [
+                "measured",
+                "asserted",
+                "contradicted"
+            ],
+            "title": "OperationalEvidenceEnum",
+            "type": "string"
+        },
+        "PolarityEnum": {
+            "description": "",
+            "enum": [
+                "positive",
+                "negative",
+                "neutral"
+            ],
+            "title": "PolarityEnum",
+            "type": "string"
+        },
+        "PowerAsymmetryEnum": {
+            "description": "Which end of the edge holds the bargaining power. Pair with switching_cost to express captivity.",
+            "enum": [
+                "source_dominant",
+                "target_dominant",
+                "balanced"
+            ],
+            "title": "PowerAsymmetryEnum",
+            "type": "string"
+        },
+        "ProtocolPlaneEnum": {
+            "description": "",
+            "enum": [
+                "a2e",
+                "mip",
+                "a2t",
+                "a2a"
+            ],
+            "title": "ProtocolPlaneEnum",
+            "type": "string"
+        },
+        "RegimeTypeEnum": {
+            "description": "",
+            "enum": [
+                "ex_ante_statutory",
+                "ex_post_liability",
+                "licensing_state_directed",
+                "export_control"
+            ],
+            "title": "RegimeTypeEnum",
+            "type": "string"
+        },
+        "RelationKindEnum": {
+            "description": "Each value carries a 'domains' annotation: the lens(es) it belongs to.",
+            "enum": [
+                "commercial_flow",
+                "resource_supply",
+                "statutory_mandate",
+                "governance_control",
+                "liability_exposure",
+                "competitive_pressure",
+                "physical_constraint",
+                "impact",
+                "adversarial_attack",
+                "contractual_term",
+                "protocol_call",
+                "data_flow",
+                "algedonic_signal"
+            ],
+            "title": "RelationKindEnum",
+            "type": "string"
+        },
+        "SwitchingCostEnum": {
+            "description": "",
+            "enum": [
+                "prohibitive",
+                "high",
+                "moderate",
+                "low"
+            ],
+            "title": "SwitchingCostEnum",
             "type": "string"
         },
         "View": {
             "additionalProperties": false,
-            "description": "Queryable lens projecting a slice of the property graph.",
+            "description": "Queryable lens projecting a slice of the graph, defined by the question it answers.",
             "properties": {
-                "description": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
                 "direction": {
                     "anyOf": [
                         {
@@ -287,14 +986,48 @@
                         }
                     ]
                 },
-                "domains": {
+                "focus_nodes": {
                     "items": {
-                        "$ref": "#/$defs/DomainEnum"
+                        "type": "string"
                     },
-                    "type": "array"
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "frame": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "id": {
                     "type": "string"
+                },
+                "loops_shown": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "question": {
+                    "description": "The inquiry this view exists to answer.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "relation_kinds": {
+                    "items": {
+                        "$ref": "#/$defs/RelationKindEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
                 },
                 "title": {
                     "type": [
@@ -304,11 +1037,99 @@
                 }
             },
             "required": [
-                "id",
-                "domains"
+                "id"
             ],
             "title": "View",
             "type": "object"
+        },
+        "VsmFrame": {
+            "additionalProperties": false,
+            "description": "Viewpoint-relative Viable System Model assignment. VSM roles are relative to a system-in-focus at one recursion level, so they live here, not on nodes. A node may hold different roles in different frames. Nodes not listed are the frame's environment or its resource suppliers.",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "recursion_offset": {
+                    "description": "Recursion level relative to the enterprise (0 = enterprise, +1 = jurisdiction, -1 = agent internals).",
+                    "type": "integer"
+                },
+                "roles": {
+                    "items": {
+                        "$ref": "#/$defs/VsmRole"
+                    },
+                    "type": "array"
+                },
+                "system_boundary": {
+                    "description": "What is inside and outside the system-in-focus.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "viability_question": {
+                    "description": "What viability means for this system-in-focus.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "recursion_offset",
+                "roles"
+            ],
+            "title": "VsmFrame",
+            "type": "object"
+        },
+        "VsmRole": {
+            "additionalProperties": false,
+            "description": "A node's role within one frame.",
+            "properties": {
+                "node": {
+                    "type": "string"
+                },
+                "rationale": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "role": {
+                    "$ref": "#/$defs/VsmRoleEnum"
+                }
+            },
+            "required": [
+                "node",
+                "role"
+            ],
+            "title": "VsmRole",
+            "type": "object"
+        },
+        "VsmRoleEnum": {
+            "description": "",
+            "enum": [
+                "s1_operations",
+                "s2_coordination",
+                "s3_control",
+                "s3_star_audit",
+                "s4_intelligence",
+                "s5_policy"
+            ],
+            "title": "VsmRoleEnum",
+            "type": "string"
         }
     },
     "$id": "https://w3id.org/ai-ecosystem/schema",
@@ -335,6 +1156,24 @@
                 "null"
             ]
         },
+        "frames": {
+            "items": {
+                "$ref": "#/$defs/VsmFrame"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "loops": {
+            "items": {
+                "$ref": "#/$defs/Loop"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
         "metadata": {
             "anyOf": [
                 {
@@ -354,26 +1193,6 @@
                 "null"
             ]
         },
-        "styles": {
-            "anyOf": [
-                {
-                    "$ref": "#/$defs/AnyObject"
-                },
-                {
-                    "type": "null"
-                }
-            ]
-        },
-        "taxonomies": {
-            "anyOf": [
-                {
-                    "$ref": "#/$defs/AnyObject"
-                },
-                {
-                    "type": "null"
-                }
-            ]
-        },
         "views": {
             "items": {
                 "$ref": "#/$defs/View"
@@ -386,6 +1205,6 @@
     },
     "title": "ai_ecosystem_schema",
     "type": "object",
-    "version": "1.0.0"
+    "version": "3.3.0"
 }
 

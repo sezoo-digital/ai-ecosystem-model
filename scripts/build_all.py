@@ -25,6 +25,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
 MODEL_FILE = PROJECT_ROOT / "model" / "ai_ecosystem.yaml"
 SCHEMA_FILE = PROJECT_ROOT / "schema" / "ai_ecosystem_schema.yaml"
+JSON_SCHEMA_FILE = PROJECT_ROOT / "schema" / "ai_ecosystem.json"
 INQUIRIES_DIR = PROJECT_ROOT / "docs" / "inquiries"
 
 inquiry_docs = [str(p) for p in INQUIRIES_DIR.glob("*.md")] if INQUIRIES_DIR.exists() else []
@@ -69,6 +70,46 @@ def validate_inquiries():
             print(f"  [OK] {md_file.name} (All {len(active_nodes)} node references valid)")
         except Exception as e:
             print(f"  [WARN] Could not parse frontmatter in {md_file.name}: {e}")
+
+
+def generate_json_schema(env):
+    """Compiles ai_ecosystem_schema.yaml to schema/ai_ecosystem.json for IDE autocomplete."""
+    print("\n[BUILD] IDE Autocomplete Schema (gen-json-schema)...")
+    step_start = time.time()
+    
+    # Platform-agnostic module call using current python interpreter
+    cmd = [sys.executable, "-m", "linkml.generators.jsonschemagen", str(SCHEMA_FILE)]
+    
+    result = subprocess.run(
+        cmd,
+        cwd=str(PROJECT_ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace"
+    )
+
+    if result.returncode != 0:
+        # Fallback to direct CLI name if module path differs
+        result = subprocess.run(
+            ["gen-json-schema", str(SCHEMA_FILE)],
+            cwd=str(PROJECT_ROOT),
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace"
+        )
+
+    if result.returncode != 0:
+        print(f"  [WARN] Could not compile JSON schema: {result.stderr.strip()[:160]}")
+        return
+
+    JSON_SCHEMA_FILE.write_text(result.stdout, encoding="utf-8")
+    print(f"  [OK] Generated schema/ai_ecosystem.json ({len(result.stdout)} bytes)")
+    print(f"  [OK] Completed in {time.time() - step_start:.2f}s")
+
 
 def main():
     print("=" * 60)
@@ -132,6 +173,14 @@ def main():
         if result.returncode != 0:
             print(result.stderr, file=sys.stderr, end="")
             sys.exit(1)
+
+    for line in result.stdout.strip().splitlines():
+                print(f"  {line}")
+            
+    print(f"  [OK] Completed in {time.time() - step_start:.2f}s")
+
+    # Call the new generator here:
+    generate_json_schema(env)
 
     # Run inquiry referential check
     validate_inquiries()
