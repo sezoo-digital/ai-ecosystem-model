@@ -220,6 +220,31 @@
             border: 1px solid #00B2E3;
         }
 
+        /* Operational evidence badges (edge drawer) */
+        .tag-opev-measured {
+            background: rgba(128, 188, 0, 0.2);
+            color: #80bc00;
+            border: 1px solid #80bc00;
+        }
+
+        .tag-opev-asserted {
+            background: rgba(237, 219, 0, 0.15);
+            color: #eddb00;
+            border: 1px solid #eddb00;
+        }
+
+        .tag-opev-contradicted {
+            background: rgba(213, 0, 87, 0.2);
+            color: #ff4d88;
+            border: 1px solid #d50057;
+        }
+
+        .tag-opev-none {
+            background: rgba(148, 163, 184, 0.15);
+            color: #94a3b8;
+            border: 1px solid #475569;
+        }
+
         /* Matrix Table Styling */
         table.matrix {
             border-collapse: collapse;
@@ -311,6 +336,9 @@
 
         // Relative path works both under Docusaurus and local development
         const DATA_URL = '../data/ecosystem_bundle.json';
+
+        // Channel-type relations for which operational_evidence is meaningful (mirrors the schema rule)
+        const OPEV_KINDS = ['statutory_mandate', 'governance_control', 'protocol_call', 'algedonic_signal', 'data_flow'];
 
         async function init() {
             try {
@@ -432,6 +460,7 @@
                         normative_status: e.normative_status || '',
                         delay: e.delay || '',
                         protocol_plane: e.protocol_plane || '',
+                        operational_evidence: e.operational_evidence || '',
                         raw: e
                     }
                 });
@@ -691,10 +720,24 @@
             drawer.style.display = 'flex';
         }
 
+        function opevBadge(e) {
+            // Only channel-type relations carry the field; absent there means "not assessed".
+            if (e.operational_evidence) {
+                const label = e.operational_evidence === 'asserted' ? 'asserted (unmeasured)' : e.operational_evidence;
+                return `<span class="tag tag-opev-${e.operational_evidence}">${label}</span>`;
+            }
+            if (OPEV_KINDS.includes(e.relation_kind)) {
+                return `<span class="tag tag-opev-none">not assessed</span>`;
+            }
+            return '';
+        }
+
         function showEdgeDetails(e) {
             const drawer = document.getElementById('drawer');
             const title = document.getElementById('drawer-title');
             const body = document.getElementById('drawer-body');
+
+            const opev = opevBadge(e);
 
             title.textContent = e.label || e.relation_kind;
             body.innerHTML = `
@@ -707,6 +750,7 @@
           <div class="prop-val"><code>${e.from}</code> &rarr; <code>${e.to}</code></div>
         </div>
         ${e.normative_status ? `<div class="prop-row"><div class="prop-label">Normative Force</div><div class="prop-val"><code>${e.normative_status}</code></div></div>` : ''}
+        ${opev ? `<div class="prop-row"><div class="prop-label">Operational Evidence (does it work?)</div><div class="prop-val">${opev}</div></div>` : ''}
         ${e.polarity ? `<div class="prop-row"><div class="prop-label">Polarity & Target Variable</div><div class="prop-val">${e.polarity === 'positive' ? '📈 (+)' : '📉 (-)'} affects <i>${e.affects || 'unspecified'}</i></div></div>` : ''}
         ${e.delay ? `<div class="prop-row"><div class="prop-label">Dynamic Delay</div><div class="prop-val"><code>${e.delay}</code></div></div>` : ''}
         ${e.switching_cost ? `<div class="prop-row"><div class="prop-label">Switching Cost & Power</div><div class="prop-val">${e.switching_cost} (Asymmetry: ${e.power_asymmetry || 'balanced'})</div></div>` : ''}

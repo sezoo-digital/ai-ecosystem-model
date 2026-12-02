@@ -5,7 +5,8 @@ Outputs: static/exports/ai_ecosystem.graphml
 Preserves:
   - yFiles group nodes for functional clusters
   - Ontological node kinds, Wardley stages, VSM frame roles, Ashby variety, and jurisdictions
-  - Edge relation kinds, protocol planes, polarity, affects, normative status, delays, power asymmetry, and switching costs
+  - Edge relation kinds, protocol planes, polarity, affects, normative status, delays, power asymmetry, switching costs,
+    and operational evidence (measured / asserted / contradicted; empty = not assessed)
 """
 
 import sys
@@ -142,6 +143,7 @@ def main():
         '  <key for="edge" id="d_edge_delay" attr.name="delay" attr.type="string"/>',
         '  <key for="edge" id="d_edge_asym" attr.name="power_asymmetry" attr.type="string"/>',
         '  <key for="edge" id="d_edge_scost" attr.name="switching_cost" attr.type="string"/>',
+        '  <key for="edge" id="d_edge_opev" attr.name="operational_evidence" attr.type="string"/>',
         '  <graph id="G" edgedefault="directed">'
     ])
 
@@ -233,6 +235,7 @@ def main():
         delay = e.get("delay", "")
         asym = e.get("power_asymmetry", "")
         scost = e.get("switching_cost", "")
+        opev = e.get("operational_evidence", "")
         color, line_type, width = get_yed_edge_style(rkind)
 
         xml.append(f'    <edge id="{html.escape(eid)}" source="{e["from"]}" target="{e["to"]}">')
@@ -246,6 +249,7 @@ def main():
         xml.append(f'      <data key="d_edge_delay">{html.escape(delay)}</data>')
         xml.append(f'      <data key="d_edge_asym">{html.escape(str(asym))}</data>')
         xml.append(f'      <data key="d_edge_scost">{html.escape(str(scost))}</data>')
+        xml.append(f'      <data key="d_edge_opev">{html.escape(str(opev))}</data>')
         xml.append('      <data key="d_edge_graphics">')
         xml.append('        <y:PolyLineEdge>')
         xml.append(f'          <y:LineStyle color="{color}" type="{line_type}" width="{width}"/>')

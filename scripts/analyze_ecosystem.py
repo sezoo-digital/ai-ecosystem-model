@@ -519,13 +519,23 @@ def print_assurance(nodes, data):
     ac = data["authority_chain"]
     ev = ac.get("evidence", {})
     print("\nDelegated Authority Kill-Chain (Principal -> IdP -> Tool Gateway):")
-    p_to_idp = "OPERATIONAL [Type 1]" if ac['principal_to_idp'] else "GOVERNANCE GAP [Type 3] (Principal lacks IAM governance line)"
-    idp_to_ag = "OPERATIONAL [Type 1]" if ac['idp_to_agent'] else "AUTHENTICATION GAP [Type 3] (Agent operates without managed IAM tokens)"
-    idp_to_gw = "OPERATIONAL [Type 1]" if ac['idp_to_gateway'] else "REAL-WORLD GAP [Type 3] (Gateway does not introspect tokens; agent retains reach after revocation)"
+    def link_status(present, ev_key, gap_text):
+        if not present:
+            return gap_text
+        if not EVIDENCE_AWARE_STATUS:
+            return "OPERATIONAL [Type 1]"
+        return CHANNEL_STATUS.get(ev.get(ev_key), CHANNEL_STATUS[None])
 
-    print(f"  1. Principal grants/revokes via IdP       : {p_to_idp}{ev_note(ev.get('principal_to_idp')) if ac['principal_to_idp'] else ''}")
-    print(f"  2. IdP issues short-lived A2E credentials : {idp_to_ag}{ev_note(ev.get('idp_to_agent')) if ac['idp_to_agent'] else ''}")
-    print(f"  3. Gateway validates tokens at call time  : {idp_to_gw}{ev_note(ev.get('idp_to_gateway')) if ac['idp_to_gateway'] else ''}")
+    p_to_idp = link_status(ac['principal_to_idp'], 'principal_to_idp',
+                           "GOVERNANCE GAP [Type 3] (Principal lacks IAM governance line)")
+    idp_to_ag = link_status(ac['idp_to_agent'], 'idp_to_agent',
+                            "AUTHENTICATION GAP [Type 3] (Agent operates without managed IAM tokens)")
+    idp_to_gw = link_status(ac['idp_to_gateway'], 'idp_to_gateway',
+                            "REAL-WORLD GAP [Type 3] (Gateway does not introspect tokens; agent retains reach after revocation)")
+
+    print(f"  1. Principal grants/revokes via IdP       : {p_to_idp}")
+    print(f"  2. IdP issues short-lived A2E credentials : {idp_to_ag}")
+    print(f"  3. Gateway validates tokens at call time  : {idp_to_gw}")
 
 
 # ------------------------------------------------------------------ main execution
