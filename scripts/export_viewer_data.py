@@ -10,48 +10,22 @@ import yaml
 from datetime import date, datetime
 from pathlib import Path
 
-# Add current scripts directory to import analyze_ecosystem
+# Add current scripts directory to import analyze_ecosystem and common
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent
-sys.path.insert(0, str(SCRIPT_DIR))
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
 import analyze_ecosystem
+from common import MODEL_FILE, PROJECT_ROOT, RELATION_DOMAINS, format_cardinality
 
-MODEL_FILE = PROJECT_ROOT / "model" / "ai_ecosystem.yaml"
 OUTPUT_DIR = PROJECT_ROOT / "static" / "data"
 OUTPUT_FILE = OUTPUT_DIR / "ecosystem_bundle.json"
-
-RELATION_DOMAINS = {
-    "commercial_flow": ["economic"],
-    "resource_supply": ["economic", "technical"],
-    "statutory_mandate": ["governance"],
-    "governance_control": ["governance"],
-    "liability_exposure": ["governance", "economic"],
-    "competitive_pressure": ["economic"],
-    "physical_constraint": ["technical", "economic"],
-    "impact": ["governance", "economic"],
-    "adversarial_attack": ["technical"],
-    "contractual_term": ["economic", "governance"],
-    "protocol_call": ["technical"],
-    "data_flow": ["technical"],
-    "algedonic_signal": ["governance", "technical"],
-}
 
 def json_serial(obj):
     """JSON serializer for objects not serializable by default (e.g., date, datetime)."""
     if isinstance(obj, (date, datetime)):
         return obj.isoformat()
     return str(obj)
-
-def format_cardinality(n):
-    c_min = n.get("cardinality_log10_min")
-    c_max = n.get("cardinality_log10_max")
-    unit = n.get("cardinality_unit", "")
-    if c_min is not None and c_max is not None:
-        if c_min == c_max:
-            return f"10^{c_min:g} {unit}"
-        return f"10^{c_min:g}–10^{c_max:g} {unit}"
-    return "—"
 
 def main():
     if not MODEL_FILE.exists():

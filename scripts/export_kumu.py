@@ -13,33 +13,20 @@ import json
 import yaml
 from pathlib import Path
 
-# Force UTF-8 on Windows
-if sys.platform == "win32":
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if hasattr(sys.stderr, "reconfigure"):
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+from common import (
+    OPEV_KINDS,
+    PROJECT_ROOT,
+    RELATION_DOMAINS,
+    build_vsm_role_map,
+    configure_utf8_stdio,
+    format_cardinality,
+)
 
-RELATION_DOMAINS = {
-    "commercial_flow": ["economic"],
-    "resource_supply": ["economic", "technical"],
-    "statutory_mandate": ["governance"],
-    "governance_control": ["governance"],
-    "liability_exposure": ["governance", "economic"],
-    "competitive_pressure": ["economic"],
-    "physical_constraint": ["technical", "economic"],
-    "impact": ["governance", "economic"],
-    "adversarial_attack": ["technical"],
-    "contractual_term": ["economic", "governance"],
-    "protocol_call": ["technical"],
-    "data_flow": ["technical"],
-    "algedonic_signal": ["governance", "technical"],
-}
-
-# Channel-type relations for which operational_evidence is meaningful (mirrors the schema rule).
-OPEV_KINDS = {"statutory_mandate", "governance_control", "protocol_call", "algedonic_signal", "data_flow"}
+configure_utf8_stdio()
 
 def to_title_header(snake_str):
     acronyms = {
@@ -65,11 +52,7 @@ def main():
     clusters_map = {c["id"]: c.get("label", c["id"]) for c in model.get("clusters", [])}
 
     # Map VSM frame roles: (frame_id, node_id) -> role
-    vsm_role_map = {}
-    for frame in model.get("frames", []):
-        fid = frame.get("id")
-        for r in frame.get("roles", []):
-            vsm_role_map[(fid, r.get("node"))] = r.get("role")
+    vsm_role_map = build_vsm_role_map(model)
 
     blueprint = {
         "elements": [],
@@ -82,11 +65,9 @@ def main():
         primary_domain = domains[0].capitalize() if domains else "Entity"
         cid = n.get("cluster", "")
         cluster_name = clusters_map.get(cid, cid)
-        
-        c_min = n.get("cardinality_log10_min")
-        c_max = n.get("cardinality_log10_max")
-        c_unit = n.get("cardinality_unit", "")
-        variety_str = f"10^{c_min:g}–10^{c_max:g} {c_unit}" if c_min is not None and c_max is not None else ""
+
+        raw_variety = format_cardinality(n)
+        variety_str = "" if raw_variety == "—" else raw_variety
 
         element = {
             "id": n["id"],

@@ -11,75 +11,68 @@ import yaml
 import html
 from pathlib import Path
 
-# Force UTF-8 on Windows
-if sys.platform == "win32":
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if hasattr(sys.stderr, "reconfigure"):
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+from common import (
+    DOMAIN_COLORS,
+    DOMAIN_MERMAID_CLASS,
+    MODEL_FILE,
+    PROJECT_ROOT,
+    configure_utf8_stdio,
+    format_cardinality,
+    get_edge_style,
+    get_mermaid_node_class as get_node_class,
+    get_node_shape,
+)
+
+configure_utf8_stdio()
+
 INTRO_TEMPLATE = PROJECT_ROOT / "templates" / "model_introduction.md"
-MODEL_FILE = PROJECT_ROOT / "model" / "ai_ecosystem.yaml"
 OUTPUT_FILE = PROJECT_ROOT / "docs" / "index.md"
 
-KIND_TO_SHAPE = {
-    "statutory_authority":   "hexagon",
-    "public_authority":      "hexagon",
-    "private_oversight_body":"stadium",
-    "organisation":          "rect",
-    "person":                "circle",
-    "threat_actor":          "hexagon",
-    "software_service":      "rounded",
-    "control_component":     "subproc",
-    "data_store":            "cylinder",
-    "commons":               "stadium",
-}
+
+def mermaid_class_defs():
+    return [
+        f"    classDef {DOMAIN_MERMAID_CLASS[key]} fill:{fill},stroke:{stroke},stroke-width:{'1.5px' if key == 'default' else '2px'};"
+        for key, (fill, stroke) in DOMAIN_COLORS.items()
+    ]
+
 
 def format_node_shape(node_id, label, sublabel, kind):
-    shape = KIND_TO_SHAPE.get(kind, "rect")
+    shape = get_node_shape(kind, "mermaid")
     sub = f"<br/><small><i>{html.escape(sublabel)}</i></small>" if sublabel else ""
     content = f'"{html.escape(label)}{sub}"'
-    
-    if shape == "hexagon": return f"{node_id}{{{{{content}}}}}"
-    elif shape == "cylinder": return f"{node_id}[({content})]"
-    elif shape == "subproc": return f"{node_id}[[{content}]]"
-    elif shape == "stadium": return f"{node_id}([{content}])"
-    elif shape == "circle": return f"{node_id}(({content}))"
-    elif shape == "rounded": return f"{node_id}({content})"
+
+    if shape == "hexagon":
+        return f"{node_id}{{{{{content}}}}}"
+    elif shape == "cylinder":
+        return f"{node_id}[({content})]"
+    elif shape == "subproc":
+        return f"{node_id}[[{content}]]"
+    elif shape == "stadium":
+        return f"{node_id}([{content}])"
+    elif shape == "circle":
+        return f"{node_id}(({content}))"
+    elif shape == "rounded":
+        return f"{node_id}({content})"
     return f"{node_id}[{content}]"
+
 
 def edge_to_mermaid(e):
     rkind = e.get("relation_kind", "data_flow")
-    label = e.get("label", "").replace('"', "'")
-    if rkind == "algedonic_signal":
-        return f'== "🚨 {label}" ==>'
-    elif rkind in ["commercial_flow", "resource_supply", "statutory_mandate"]:
+    st = get_edge_style(rkind)
+    label = f"{st['prefix']}{e.get('label', '')}".replace('"', "'")
+    if st["mermaid_style"] == "thick":
         return f'== "{label}" ==>'
-    elif rkind in ["liability_exposure", "contractual_term", "governance_control", "competitive_pressure", "physical_constraint"]:
+    if st["mermaid_style"] == "dashed":
         return f'-. "{label}" .->'
-    elif rkind == "adversarial_attack":
-        return f'-. "⚡ {label}" .->'
     return f'-->|"{label}"|'
 
-def get_node_class(node):
-    domains = node.get("domains", [])
-    if node.get("kind") == "threat_actor": return "gov"
-    if "governance" in domains: return "gov"
-    if "economic" in domains: return "econ"
-    if "technical" in domains: return "tech"
-    return "default"
 
 def build_visual_key_mermaid():
-    lines = [
-        "flowchart LR",
-        "    classDef gov fill:#FFF1F0,stroke:#F5222D,stroke-width:2px;",
-        "    classDef econ fill:#F6FFED,stroke:#52C41A,stroke-width:2px;",
-        "    classDef tech fill:#E6F7FF,stroke:#1890FF,stroke-width:2px;",
-        "    classDef default fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px;",
-        "",
-        '    subgraph LegendShapes ["Architectural Node Archetypes"]'
-    ]
+    lines = ["flowchart LR", *mermaid_class_defs(), "", '    subgraph LegendShapes ["Architectural Node Archetypes"]']
     key_samples = [
         ("K_STA", "Statutory Authority", "statutory_authority", "gov"),
         ("K_PUB", "Public Authority (AISI)", "public_authority", "gov"),
@@ -149,14 +142,7 @@ def build_notation_table():
 | | `low` | Commoditized, drop-in replacement (e.g. OpenAI-compatible open-weight endpoints) |"""
 
 def build_full_unified_mermaid(model):
-    lines = [
-        "flowchart TB",
-        "    classDef gov fill:#FFF1F0,stroke:#F5222D,stroke-width:2px;",
-        "    classDef econ fill:#F6FFED,stroke:#52C41A,stroke-width:2px;",
-        "    classDef tech fill:#E6F7FF,stroke:#1890FF,stroke-width:2px;",
-        "    classDef default fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px;",
-        ""
-    ]
+    lines = ["flowchart TB", *mermaid_class_defs(), ""]
     clusters = {c["id"]: c for c in model.get("clusters", [])}
     nodes_by_cluster = {}
     for n in model["nodes"]:
@@ -174,16 +160,6 @@ def build_full_unified_mermaid(model):
         lines.append(f'    {e["from"]} {edge_to_mermaid(e)} {e["to"]}')
         
     return "\n".join(lines)
-
-def format_cardinality(n):
-    c_min = n.get("cardinality_log10_min")
-    c_max = n.get("cardinality_log10_max")
-    unit = n.get("cardinality_unit", "")
-    if c_min is not None and c_max is not None:
-        if c_min == c_max:
-            return f"10^{c_min:g} {unit}"
-        return f"10^{c_min:g}–10^{c_max:g} {unit}"
-    return "—"
 
 def main():
     if not MODEL_FILE.exists():

@@ -9,71 +9,34 @@ import yaml
 import html
 from pathlib import Path
 
-if sys.platform == "win32":
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if hasattr(sys.stderr, "reconfigure"):
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+from common import (
+    MODEL_FILE,
+    PROJECT_ROOT,
+    RELATION_DOMAINS,
+    configure_utf8_stdio,
+    get_domain_colors,
+    get_edge_style as get_common_edge_style,
+    get_node_shape,
+)
 
-# Corrected to snake_case to match v3 NodeKindEnum
-KIND_TO_SHAPE = {
-    "statutory_authority":   "shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;",
-    "public_authority":      "shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;",
-    "private_oversight_body":"rounded=1;whiteSpace=wrap;html=1;arcSize=50;",
-    "organisation":          "rounded=0;whiteSpace=wrap;html=1;",
-    "person":                "ellipse;whiteSpace=wrap;html=1;",
-    "threat_actor":          "shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;",
-    "software_service":      "rounded=1;whiteSpace=wrap;html=1;arcSize=15;",
-    "control_component":     "shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;",
-    "data_store":            "shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;",
-    "commons":               "rounded=1;whiteSpace=wrap;html=1;arcSize=50;",
-}
+configure_utf8_stdio()
 
-RELATION_DOMAINS = {
-    "commercial_flow": ["economic"],
-    "resource_supply": ["economic", "technical"],
-    "statutory_mandate": ["governance"],
-    "governance_control": ["governance"],
-    "liability_exposure": ["governance", "economic"],
-    "competitive_pressure": ["economic"],
-    "physical_constraint": ["technical", "economic"],
-    "impact": ["governance", "economic"],
-    "adversarial_attack": ["technical"],
-    "contractual_term": ["economic", "governance"],
-    "protocol_call": ["technical"],
-    "data_flow": ["technical"],
-    "algedonic_signal": ["governance", "technical"],
-}
 
 def get_drawio_style(kind, domains):
-    if "governance" in domains:
-        fill, stroke = "#FFF1F0", "#F5222D"
-    elif "economic" in domains:
-        fill, stroke = "#F6FFED", "#52C41A"
-    elif "technical" in domains:
-        fill, stroke = "#E6F7FF", "#1890FF"
-    else:
-        fill, stroke = "#F8FAFC", "#64748B"
-
-    base_shape = KIND_TO_SHAPE.get(kind, "rounded=0;whiteSpace=wrap;html=1;")
+    fill, stroke = get_domain_colors(domains)
+    base_shape = get_node_shape(kind, "drawio")
     return f"{base_shape}fillColor={fill};strokeColor={stroke};strokeWidth=2;fontColor=#0F172A;"
 
+
 def get_edge_style(relation_kind):
-    if relation_kind == "algedonic_signal":
-        return "edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#B91C1C;strokeWidth=4;html=1;"
-    elif relation_kind in ["commercial_flow", "resource_supply"]:
-        return "edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=3;html=1;"
-    elif relation_kind == "statutory_mandate":
-        return "edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#722ED1;strokeWidth=3;html=1;"
-    elif relation_kind in ["liability_exposure", "contractual_term", "impact"]:
-        return "edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=2;dashed=1;html=1;"
-    elif relation_kind == "governance_control":
-        return "edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E11D48;strokeWidth=2;dashed=1;html=1;"
-    elif relation_kind == "protocol_call":
-        return "edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563EB;strokeWidth=2;html=1;"
-    return "edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#64748B;strokeWidth=1.5;html=1;"
+    st = get_common_edge_style(relation_kind)
+    width = int(st["width"]) if float(st["width"]).is_integer() else st["width"]
+    dashed = "dashed=1;" if st["dashed"] else ""
+    return f"edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor={st['color']};strokeWidth={width};{dashed}html=1;"
 
 def render_diagram_page(page_id, page_name, clusters, nodes, edges):
     xml = [

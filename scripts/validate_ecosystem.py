@@ -14,8 +14,15 @@ Usage: python validate_ecosystem.py [model.yaml] [schema.yaml] [--refs doc.md ..
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 
 import yaml
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from common import OPEV_KINDS
 
 _args = sys.argv[1:]
 ref_docs = []
@@ -76,8 +83,8 @@ for n in M["nodes"]:
 no_market = {"statutory_mandate", "governance_control", "liability_exposure", "physical_constraint",
              "adversarial_attack", "impact", "data_flow", "algedonic_signal"}
 needs_norm = {"statutory_mandate", "governance_control", "contractual_term"}
-# Channel-type relations: the only kinds for which "does it work in practice?" is meaningful.
-opev_kinds = {"statutory_mandate", "governance_control", "protocol_call", "algedonic_signal", "data_flow"}
+# Channel-type relations: OPEV_KINDS imported from common.py
+opev_kinds = OPEV_KINDS
 deg = Counter()
 for e in M["edges"]:
     w = f"edge {e['id']}"

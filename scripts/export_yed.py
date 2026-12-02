@@ -14,72 +14,34 @@ import yaml
 import html
 from pathlib import Path
 
-# Force UTF-8 on Windows
-if sys.platform == "win32":
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if hasattr(sys.stderr, "reconfigure"):
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+from common import (
+    PROJECT_ROOT,
+    RELATION_DOMAINS,
+    build_vsm_role_map,
+    configure_utf8_stdio,
+    get_domain_colors,
+    get_edge_style,
+    get_node_shape,
+)
 
-# Corrected to snake_case to match v3 NodeKindEnum
+configure_utf8_stdio()
+
+
 def get_yed_shape(kind):
-    if kind == "person":
-        return "ellipse"
-    if kind in ["statutory_authority", "public_authority", "threat_actor"]:
-        return "hexagon"
-    if kind == "organisation":
-        return "rectangle"
-    return "roundrectangle"  # software_service, control_component, data_store, commons, private_oversight_body
+    return get_node_shape(kind, "yed")
+
 
 def get_yed_node_colors(domains):
-    if "governance" in domains:
-        return "#FFF1F0", "#F5222D"
-    if "economic" in domains:
-        return "#F6FFED", "#52C41A"
-    if "technical" in domains:
-        return "#E6F7FF", "#1890FF"
-    return "#F8FAFC", "#64748B"
+    return get_domain_colors(domains)
 
-RELATION_DOMAINS = {
-    "commercial_flow": ["economic"],
-    "resource_supply": ["economic", "technical"],
-    "statutory_mandate": ["governance"],
-    "governance_control": ["governance"],
-    "liability_exposure": ["governance", "economic"],
-    "competitive_pressure": ["economic"],
-    "physical_constraint": ["technical", "economic"],
-    "impact": ["governance", "economic"],
-    "adversarial_attack": ["technical"],
-    "contractual_term": ["economic", "governance"],
-    "protocol_call": ["technical"],
-    "data_flow": ["technical"],
-    "algedonic_signal": ["governance", "technical"],
-}
 
 def get_yed_edge_style(relation_kind):
-    if relation_kind == "algedonic_signal":
-        return "#B91C1C", "line", "4.0"
-    if relation_kind in ["commercial_flow", "resource_supply"]:
-        return "#16A34A", "line", "3.0"
-    if relation_kind == "statutory_mandate":
-        return "#722ED1", "line", "3.0"
-    if relation_kind in ["liability_exposure", "contractual_term"]:
-        return "#DC2626", "dashed", "2.0"
-    if relation_kind == "impact":
-        return "#DC2626", "line", "2.5"
-    if relation_kind == "governance_control":
-        return "#E11D48", "dashed", "2.0"
-    if relation_kind == "competitive_pressure":
-        return "#D97706", "dashed", "2.0"
-    if relation_kind == "physical_constraint":
-        return "#7C3AED", "line", "2.5"
-    if relation_kind == "adversarial_attack":
-        return "#B91C1C", "dashed", "2.0"
-    if relation_kind == "protocol_call":
-        return "#2563EB", "line", "2.0"
-    return "#64748B", "line", "1.5"
+    st = get_edge_style(relation_kind)
+    return st["color"], ("dashed" if st["dashed"] else "line"), f"{st['width']}"
 
 def main():
     model_file = PROJECT_ROOT / "model" / "ai_ecosystem.yaml"
@@ -94,11 +56,7 @@ def main():
     target_file = export_path / "ai_ecosystem.graphml"
 
     # Map VSM frame roles: (frame_id, node_id) -> role
-    vsm_role_map = {}
-    for frame in model.get("frames", []):
-        fid = frame.get("id")
-        for r in frame.get("roles", []):
-            vsm_role_map[(fid, r.get("node"))] = r.get("role")
+    vsm_role_map = build_vsm_role_map(model)
 
     # Harvest all unique custom properties
     all_prop_keys = set()
