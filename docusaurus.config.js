@@ -116,7 +116,7 @@ const config = {
             items: [
               {
                 label: 'Ecosystem Architecture',
-                to: '/',
+                to: '/model',
               },
             ],
           },

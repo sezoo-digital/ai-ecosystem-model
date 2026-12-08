@@ -670,7 +670,7 @@
       "Polarity": "positive",
       "Affects": "silicon capex capacity",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: commercial_flow | Polarity: positive | Affects: silicon capex capacity"
     },
     {
@@ -687,7 +687,7 @@
       "Polarity": "positive",
       "Affects": "generation and grid capex",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: commercial_flow | Polarity: positive | Affects: generation and grid capex"
     },
     {
@@ -704,7 +704,7 @@
       "Polarity": "negative",
       "Affects": "market access",
       "Normative Status": "binding",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: statutory_mandate | Polarity: negative | Affects: market access",
       "Operational Evidence": "Not assessed"
     },
@@ -723,7 +723,7 @@
       "Polarity": "positive",
       "Affects": "campus compute capacity",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: resource_supply | Polarity: positive | Affects: campus compute capacity",
       "Power Asymmetry": "source_dominant",
       "Switching Cost": "prohibitive"
@@ -779,7 +779,7 @@
       "Polarity": "positive",
       "Affects": "campus capital",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: commercial_flow | Polarity: positive | Affects: campus capital",
       "Power Asymmetry": "balanced",
       "Switching Cost": "high"
@@ -837,7 +837,7 @@
       "Polarity": "positive",
       "Affects": "cloud capacity",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: commercial_flow | Polarity: positive | Affects: cloud capacity",
       "Power Asymmetry": "balanced",
       "Switching Cost": "high"
@@ -857,7 +857,7 @@
       "Polarity": "positive",
       "Affects": "model serving capacity",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: resource_supply | Polarity: positive | Affects: model serving capacity",
       "Power Asymmetry": "balanced",
       "Switching Cost": "high"
@@ -876,7 +876,7 @@
       "Polarity": "positive",
       "Affects": "model capability under release gating",
       "Normative Status": "practice",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: positive | Affects: model capability under release gating",
       "Operational Evidence": "Not assessed"
     },
@@ -932,7 +932,7 @@
       "Polarity": "positive",
       "Affects": "training corpus scale and quality",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: resource_supply | Polarity: positive | Affects: training corpus scale and quality"
     },
     {
@@ -950,7 +950,7 @@
       "Polarity": "negative",
       "Affects": "freedom to train on unlicensed data",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: liability_exposure | Polarity: negative | Affects: freedom to train on unlicensed data"
     },
     {
@@ -986,7 +986,7 @@
       "Polarity": "positive",
       "Affects": "ISV revenue",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: commercial_flow | Polarity: positive | Affects: ISV revenue",
       "Power Asymmetry": "balanced",
       "Switching Cost": "moderate"
@@ -1005,7 +1005,7 @@
       "Polarity": "positive",
       "Affects": "lab revenue",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: commercial_flow | Polarity: positive | Affects: lab revenue",
       "Power Asymmetry": "target_dominant",
       "Switching Cost": "high"
@@ -1024,7 +1024,7 @@
       "Polarity": "positive",
       "Affects": "cloud revenue",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: commercial_flow | Polarity: positive | Affects: cloud revenue",
       "Power Asymmetry": "target_dominant",
       "Switching Cost": "high"
@@ -1043,7 +1043,7 @@
       "Polarity": "positive",
       "Affects": "insurer premium income",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: commercial_flow | Polarity: positive | Affects: insurer premium income",
       "Power Asymmetry": "balanced",
       "Switching Cost": "moderate"
@@ -1062,7 +1062,7 @@
       "Polarity": "negative",
       "Affects": "ISV margin",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: competitive_pressure | Polarity: negative | Affects: ISV margin",
       "Power Asymmetry": "source_dominant",
       "Switching Cost": "high"
@@ -1081,7 +1081,7 @@
       "Polarity": "negative",
       "Affects": "ISV margin",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: competitive_pressure | Polarity: negative | Affects: ISV margin",
       "Power Asymmetry": "source_dominant",
       "Switching Cost": "high"
@@ -1100,7 +1100,7 @@
       "Polarity": "positive",
       "Affects": "ISV cost position",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: protocol_call | Polarity: positive | Affects: ISV cost position",
       "Power Asymmetry": "source_dominant",
       "Switching Cost": "low",
@@ -1120,7 +1120,7 @@
       "Polarity": "positive",
       "Affects": "ISV consumer revenue",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: commercial_flow | Polarity: positive | Affects: ISV consumer revenue",
       "Power Asymmetry": "source_dominant",
       "Switching Cost": "low"
@@ -1139,7 +1139,7 @@
       "Polarity": "positive",
       "Affects": "consumer access to AI services",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: consumer access to AI services",
       "Operational Evidence": "Not assessed"
     },
@@ -1176,7 +1176,7 @@
       "Polarity": "positive",
       "Affects": "regulator situational awareness",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: regulator situational awareness",
       "Operational Evidence": "Not assessed"
     },
@@ -1194,7 +1194,7 @@
       "Polarity": "positive",
       "Affects": "audit assurance baseline",
       "Normative Status": "voluntary_standard",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: positive | Affects: audit assurance baseline",
       "Operational Evidence": "Not assessed"
     },
@@ -1212,7 +1212,7 @@
       "Polarity": "positive",
       "Affects": "control specification",
       "Normative Status": "voluntary_standard",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: positive | Affects: control specification",
       "Operational Evidence": "Not assessed"
     },
@@ -1230,7 +1230,7 @@
       "Polarity": "positive",
       "Affects": "evaluator access to frontier capability",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: evaluator access to frontier capability",
       "Operational Evidence": "Not assessed"
     },
@@ -1266,7 +1266,7 @@
       "Polarity": "negative",
       "Affects": "freedom to release without risk and transparency duties",
       "Normative Status": "binding",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to release without risk and transparency duties",
       "Operational Evidence": "Not assessed"
     },
@@ -1284,7 +1284,7 @@
       "Polarity": "negative",
       "Affects": "freedom to market non-conformant systems",
       "Normative Status": "binding",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to market non-conformant systems",
       "Operational Evidence": "Not assessed"
     },
@@ -1302,7 +1302,7 @@
       "Polarity": "positive",
       "Affects": "enterprise assurance evidence",
       "Normative Status": "voluntary_standard",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: positive | Affects: enterprise assurance evidence",
       "Operational Evidence": "Not assessed"
     },
@@ -1321,7 +1321,7 @@
       "Polarity": "negative",
       "Affects": "enterprise recourse against supplier",
       "Normative Status": "contractual",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: contractual_term | Polarity: negative | Affects: enterprise recourse against supplier",
       "Power Asymmetry": "source_dominant",
       "Switching Cost": "high"
@@ -1341,7 +1341,7 @@
       "Polarity": "positive",
       "Affects": "affected party recourse",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: liability_exposure | Polarity: positive | Affects: affected party recourse"
     },
     {
@@ -1376,7 +1376,7 @@
       "Polarity": "negative",
       "Affects": "freedom to run uninsured autonomous agents",
       "Normative Status": "contractual",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: negative | Affects: freedom to run uninsured autonomous agents",
       "Operational Evidence": "Not assessed"
     },
@@ -1394,7 +1394,7 @@
       "Polarity": "positive",
       "Affects": "governance mandate",
       "Normative Status": "practice",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: positive | Affects: governance mandate",
       "Operational Evidence": "Not assessed"
     },
@@ -1430,7 +1430,7 @@
       "Polarity": "positive",
       "Affects": "policy currency",
       "Normative Status": "practice",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: positive | Affects: policy currency",
       "Operational Evidence": "Not assessed"
     },
@@ -1448,7 +1448,7 @@
       "Polarity": "negative",
       "Affects": "agent autonomy",
       "Normative Status": "binding",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: negative | Affects: agent autonomy",
       "Operational Evidence": "asserted"
     },
@@ -1484,7 +1484,7 @@
       "Polarity": "positive",
       "Affects": "guardrail awareness of intended actions",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: guardrail awareness of intended actions",
       "Operational Evidence": "Not assessed"
     },
@@ -1502,7 +1502,7 @@
       "Polarity": "positive",
       "Affects": "audit evidence completeness",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: audit evidence completeness",
       "Operational Evidence": "Not assessed"
     },
@@ -1520,7 +1520,7 @@
       "Polarity": "positive",
       "Affects": "auditor evidence base",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: auditor evidence base",
       "Operational Evidence": "Not assessed"
     },
@@ -1538,7 +1538,7 @@
       "Polarity": "negative",
       "Affects": "tool-call scope",
       "Normative Status": "practice",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: negative | Affects: tool-call scope",
       "Operational Evidence": "Not assessed"
     },
@@ -1592,7 +1592,7 @@
       "Polarity": "positive",
       "Affects": "policy-maker understanding of frontier risk",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: policy-maker understanding of frontier risk",
       "Operational Evidence": "Not assessed"
     },
@@ -1610,7 +1610,7 @@
       "Polarity": "positive",
       "Affects": "provider conformity pathway",
       "Normative Status": "voluntary_standard",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: positive | Affects: provider conformity pathway",
       "Operational Evidence": "Not assessed"
     },
@@ -1629,7 +1629,7 @@
       "Polarity": "positive",
       "Affects": "court docket of harm claims",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: liability_exposure | Polarity: positive | Affects: court docket of harm claims"
     },
     {
@@ -1701,7 +1701,7 @@
       "Polarity": "positive",
       "Affects": "enterprise strategic awareness of AI risk",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: enterprise strategic awareness of AI risk",
       "Operational Evidence": "Not assessed"
     },
@@ -1737,7 +1737,7 @@
       "Polarity": "negative",
       "Affects": "freedom to certify without supervision",
       "Normative Status": "binding",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to certify without supervision",
       "Operational Evidence": "asserted"
     },
@@ -1755,7 +1755,7 @@
       "Polarity": "positive",
       "Affects": "auditor behavioural evidence base",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: auditor behavioural evidence base",
       "Operational Evidence": "asserted"
     },
@@ -1773,7 +1773,7 @@
       "Polarity": "positive",
       "Affects": "insurer assurance basis",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: insurer assurance basis",
       "Operational Evidence": "Not assessed"
     },
@@ -1791,7 +1791,7 @@
       "Polarity": "positive",
       "Affects": "agent delegated authority",
       "Normative Status": "practice",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: positive | Affects: agent delegated authority",
       "Operational Evidence": "Not assessed"
     },
@@ -1809,7 +1809,7 @@
       "Polarity": "positive",
       "Affects": "tool-call authority verification",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: protocol_call | Polarity: positive | Affects: tool-call authority verification",
       "Operational Evidence": "asserted"
     },
@@ -1827,7 +1827,7 @@
       "Polarity": "positive",
       "Affects": "behavioural assurance evidence",
       "Normative Status": "practice",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: governance_control | Polarity: positive | Affects: behavioural assurance evidence",
       "Operational Evidence": "Not assessed"
     },
@@ -1846,7 +1846,7 @@
       "Polarity": "positive",
       "Affects": "enterprise awareness of critical failure",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: algedonic_signal | Polarity: positive | Affects: enterprise awareness of critical failure",
       "Operational Evidence": "Not assessed"
     },
@@ -1864,7 +1864,7 @@
       "Polarity": "negative",
       "Affects": "agent integrity",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: adversarial_attack | Polarity: negative | Affects: agent integrity"
     },
     {
@@ -1881,7 +1881,7 @@
       "Polarity": "negative",
       "Affects": "model safeguards",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: adversarial_attack | Polarity: negative | Affects: model safeguards"
     },
     {
@@ -1898,7 +1898,7 @@
       "Polarity": "positive",
       "Affects": "task context",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: task context",
       "Operational Evidence": "Not assessed"
     },
@@ -1916,7 +1916,7 @@
       "Polarity": "positive",
       "Affects": "agent delegated authority",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: protocol_call | Polarity: positive | Affects: agent delegated authority",
       "Operational Evidence": "Not assessed"
     },
@@ -1934,7 +1934,7 @@
       "Polarity": "positive",
       "Affects": "agent task activation",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: agent task activation",
       "Operational Evidence": "Not assessed"
     },
@@ -1952,7 +1952,7 @@
       "Polarity": "positive",
       "Affects": "agent reasoning capability",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: protocol_call | Polarity: positive | Affects: agent reasoning capability",
       "Power Asymmetry": "target_dominant",
       "Switching Cost": "high",
@@ -1972,7 +1972,7 @@
       "Polarity": "positive",
       "Affects": "agent working-context grounding",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: agent working-context grounding",
       "Operational Evidence": "Not assessed"
     },
@@ -1990,7 +1990,7 @@
       "Polarity": "positive",
       "Affects": "multi-agent task capacity",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: protocol_call | Polarity: positive | Affects: multi-agent task capacity",
       "Operational Evidence": "Not assessed"
     },
@@ -2008,7 +2008,7 @@
       "Polarity": "positive",
       "Affects": "evaluation evidence",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: evaluation evidence",
       "Operational Evidence": "Not assessed"
     },
@@ -2026,7 +2026,7 @@
       "Polarity": "positive",
       "Affects": "enterprise cost visibility",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: enterprise cost visibility",
       "Operational Evidence": "Not assessed"
     },
@@ -2044,7 +2044,7 @@
       "Polarity": "positive",
       "Affects": "governance situational awareness",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: data_flow | Polarity: positive | Affects: governance situational awareness",
       "Operational Evidence": "Not assessed"
     },
@@ -2098,7 +2098,7 @@
       "Polarity": "positive",
       "Affects": "agent reasoning capability",
       "Normative Status": "None",
-      "Delay": "Immediate",
+      "Delay": "Not specified",
       "description": "Kind: protocol_call | Polarity: positive | Affects: agent reasoning capability",
       "Power Asymmetry": "source_dominant",
       "Switching Cost": "low",

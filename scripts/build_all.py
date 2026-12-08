@@ -2,7 +2,7 @@
 """
 Master build script for AI Ecosystem Model (v3.0).
 1. Executes Claude's relational and cybernetic validator (validate_ecosystem.py)
-2. Compiles canonical master docs/index.md (generate_docs.py)
+2. Compiles canonical master docs/model.md (generate_docs.py)
 3. Validates referential integrity of inquiry pages
 4. Generates multi-format visual exports (Draw.io, yEd, Kumu)
 """
@@ -36,7 +36,7 @@ PIPELINE = [
          *([("Inquiry Claim-Ledger Structure", "validate_inquiry_claims.py",
              [str(MODEL_FILE)] + inquiry_docs)] if inquiry_docs else []),
         ("Standing Inquiry Regression Analysis", "analyze_ecosystem.py", [str(MODEL_FILE), "all"]),
-        ("Master Documentation Portal",      "generate_docs.py", []),
+        ("Master Documentation Portal",       "generate_docs.py", []),
         ("Viewer Data Bundle Export",         "export_viewer_data.py", []),
         ("Draw.io Multi-Page Diagram",        "export_drawio.py", []),
         ("yEd GraphML Export",                "export_yed.py", []),

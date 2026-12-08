@@ -5,7 +5,12 @@ const sidebars = {
   ecosystemSidebar: [
     {
       type: 'doc',
-      id: 'index',
+      id: 'about',
+      label: 'About the model'
+    },
+    {
+      type: 'doc',
+      id: 'model',
       label: 'Canonical Ecosystem Model',
     },
     {

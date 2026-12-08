@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generates the canonical docs/index.md page for Model v3.0.
+Generates the canonical docs/model.md page for Model v3.0.
 - Decouples presentation styles from ontology (snake_case NodeKindEnum to Mermaid shapes)
 - Renders full unified Mermaid ecosystem diagram with adversaries & algedonic signals
 - Renders tables for Wardley Stages, Named Feedback Loops, and Viewpoint-Relative VSM Frames
@@ -30,7 +30,7 @@ from common import (
 configure_utf8_stdio()
 
 INTRO_TEMPLATE = PROJECT_ROOT / "templates" / "model_introduction.md"
-OUTPUT_FILE = PROJECT_ROOT / "docs" / "index.md"
+OUTPUT_FILE = PROJECT_ROOT / "docs" / "model.md"
 
 
 def mermaid_class_defs():
@@ -186,8 +186,8 @@ def main():
     md = [
         "---",
         "title: Canonical AI Ecosystem Model",
-        "sidebar_position: 1",
-        "slug: /",
+        "sidebar_position: 2",
+        "slug: /model",
         "---",
         "",
         "import useBaseUrl from '@docusaurus/useBaseUrl';",
