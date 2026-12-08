@@ -16,7 +16,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import analyze_ecosystem
-from common import MODEL_FILE, PROJECT_ROOT, RELATION_DOMAINS, format_cardinality
+from common import MODEL_FILE, OPEV_KINDS, PROJECT_ROOT, RELATION_DOMAINS, format_cardinality
 
 OUTPUT_DIR = PROJECT_ROOT / "static" / "data"
 OUTPUT_FILE = OUTPUT_DIR / "ecosystem_bundle.json"
@@ -79,7 +79,8 @@ def main():
         "frames": frames_list,
         "views": views_list,
         "inquiries": inquiries_data,
-        "relation_domains": RELATION_DOMAINS
+        "relation_domains": RELATION_DOMAINS,
+        "opev_kinds": sorted(OPEV_KINDS),
     }
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

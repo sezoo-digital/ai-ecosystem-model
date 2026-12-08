@@ -1,3 +1,10 @@
+---
+id: inquiry-claim-evidence
+title: Evidence Grounding for Inquiry Claims
+sidebar_label: Claim-Evidence Grounding
+sidebar_position: 4
+---
+
 # Evidence grounding for inquiry claims
 
 The AI Ecosystem Model is descriptive. A valid graph path is not evidence

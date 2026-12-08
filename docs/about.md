@@ -24,7 +24,7 @@ One glaring omission is that we have not (yet) included a philosophical dimensio
 
 ### Modeling Reality, Warts and All (Descriptive, Not Prescriptive)
 
-A common flaw in governance modeling is to design an idealized world where every control works and every loop closes cleanly. This model takes the opposite approach: **it maps empirical reality, warts and all.** This is made clear in the way that we consider the results of inqueries on the model. When exploring inquiries, the findings fall into three categories:
+A common flaw in governance modeling is to design an idealized world where every control works and every loop closes cleanly. This model takes the opposite approach: **it maps empirical reality, warts and all.** This is made clear in the way that we consider the results of inquiries on the model. When exploring inquiries, the findings fall into three categories:
 
 * **The System Works (Type 1):** The model traces how existing statutory, economic, or technical mechanisms function. We can explain some phenomena with the model.
 * **The Model Has a Gap (Type 2):** Reality has a working practice that our model hasn't captured yet (which we actively patch via community issues).
@@ -37,7 +37,7 @@ Inquiries that highlight a real-world gap are our most valuable outputs—they p
 The model uses four frameworks to create a single, machine readable property graph:
 
 #### 1. Cybernetic Control: Stafford Beer’s Viable System Model (VSM)
-Traditional governance models rely on static organizational charts. In contrast, Beer’s VSM[^1] assesses whether a system possesses the operational variety and regulatory feedback required to remain **viable** under dynamic (changing) conditions. The model divides an organization into two main halves: System 1 (\"S<sub>1</sub>\", Operations), which does the primary work, and Systems 2–5 (\"S<sub>2-5</sub>\", the Meta-System), which coordinate, control, plan, and govern the whole enterprise. Two other key concepts are *recursion*: a viable system is considered a fractal; and *algedonic signals*: emergency alert channels.  
+Traditional governance models rely on static organizational charts. In contrast, Beer’s VSM[^1] assesses whether a system possesses the operational variety and regulatory feedback required to remain **viable** under dynamic (changing) conditions. The model divides an organization into two main halves: System 1 ("S<sub>1</sub>", Operations), which does the primary work, and Systems 2–5 ("S<sub>2-5</sub>", the Meta-System), which coordinate, control, plan, and govern the whole enterprise. Two other key concepts are *recursion*: a viable system is considered a fractal; and *algedonic signals*: emergency alert channels.  
 
 * **Viewpoint-Relative Recursion:** VSM roles are not defined by node tags. An entity's role depends on the chosen system-in-focus. We model two primary recursion levels:
   * **Level 0 (Enterprise AI Operations):** How an enterprise balances autonomous agent operations (*S<sub>1</sub>*) through coordination (*S<sub>2</sub>*), policy kernels and audit stores (*S<sub>3</sub>*), risk intelligence (*S<sub>4</sub>*), and executive direction (*S<sub>5</sub>*).
@@ -45,7 +45,7 @@ Traditional governance models rely on static organizational charts. In contrast,
 * **The Algedonic Channel:** A dedicated emergency tripwire that bypasses intermediate bureaucratic layers (*S<sub>3</sub>*) directly to ultimate policy closure (*S<sub>5</sub>*) when critical failures or systemic harms occur.
 
 #### 2. Value Chains & Capital Constraints: Simon Wardley’s Evolution Mapping
-Components in the AI stack do not share the same economic properties. We are trying to map the evolution of value-chain components using a Wardley Maps[^2] scale from from **Genesis → Custom-Built → Product → Commodity**:
+Components in the AI stack do not share the same economic properties. We are trying to map the evolution of value-chain components using a Wardley Maps[^2] scale from **Genesis → Custom-Built → Product → Commodity**:
 * **Physical & Capital Chokepoints:** Photolithography equipment (ASML EUV) and leading-edge semiconductor packaging (TSMC CoWoS) remain rare, highly centralized capital assets with multi-year construction lead times and *prohibitive* switching costs.
 * **Artificial Lock-In on Utilities:** Cloud compute and raw storage are commodity utilities, yet hyperscalers construct artificial switching costs through egress fees, proprietary IAM meshes, and bundled foundation models.
 
@@ -81,7 +81,7 @@ Use the interactive viewer below to explore the global model. You can switch bet
 
 *(Tip: You can also toggle the **Matrix** tab in the viewer toolbar to inspect cluster connectivity and gap analysis).*
 
-You can see a whole page version of this here: https://ai-ecosystem.sezoo.digital/viewer/
+You can also open the full-page version in the [Interactive Ecosystem Explorer](pathname:///viewer/).
 
 ---
 
@@ -97,8 +97,11 @@ When an inquiry reveals a broken path (e.g., no recourse upstream of an enterpri
 * **[Public Trust & Liability](./inquiries/inq-public-trust-and-social-acceptance.md):** Where recourse breaks when autonomous systems cause downstream harm.
 * **[Standards & Certification](./inquiries/inq-standards-certification-efficiency.md):** How voluntary standards attenuate technical variety into compliance baselines.
 * **[Continuing Assurance](./inquiries/inq-continuing-assurance.md):** How approvals remain trustworthy as systems drift and how permissions are revoked.
+* **[Where Are AI Agents?](./inquiries/inq-where-are-agents.md):** Why an AI Agent is an emergent cybernetic loop across nodes rather than an atomic node.
+* **[Governance to Runtime Control](./inquiries/inq-governance-runtime-control.md):** How operational evidence reaches governance and where runtime enforcement authority sits.
+* **[Australian AI Governance & Sovereign Hosting](./inquiries/inq-australian-ai-governance.md):** Cybernetic assessment of proposed frontier AI safety and sovereign hosting regimes.
 
-Visit the **[Sense-Making Inquiries](./inquiries)** section to explore the library.
+Visit the **[Sense-Making Inquiries](./inquiries)** section to explore the library, or review **[Evidence Grounding for Inquiry Claims](./inquiry-claim-evidence.md)** for statement-level provenance rules.
 
 ### 2. Formulate a New Line of Inquiry
 You can use the model to evaluate novel policy questions, architectural changes, or strategic investments using an LLM-assisted workflow:

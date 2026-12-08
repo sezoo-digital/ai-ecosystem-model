@@ -294,7 +294,7 @@
 
                 <span class="tool-label">View</span>
                 <select id="view-select">
-                    <option value="all">Unified Ecosystem (All 31 Nodes)</option>
+                    <option value="all" id="opt-all-nodes">Unified Ecosystem (All Nodes)</option>
                 </select>
                 <span class="tool-label" style="margin-left: 10px;">Inquiry Overlay</span>
                 <select id="inquiry-select">
@@ -343,8 +343,8 @@
         const row = (label, html) =>
             `<div class="prop-row"><div class="prop-label">${label}</div><div class="prop-val">${html}</div></div>`;
 
-        // Channel-type relations for which operational_evidence is meaningful (mirrors the schema rule)
-        const OPEV_KINDS = ['statutory_mandate', 'governance_control', 'protocol_call', 'algedonic_signal', 'data_flow'];
+        // Channel-type relations for which operational_evidence is meaningful (populated from bundle)
+        let OPEV_KINDS = ['statutory_mandate', 'governance_control', 'protocol_call', 'algedonic_signal', 'data_flow'];
 
         async function init() {
             try {
@@ -357,6 +357,10 @@
                 bundle = await res.json();
             }
 
+            if (Array.isArray(bundle.opev_kinds)) {
+                OPEV_KINDS = bundle.opev_kinds;
+            }
+
             initDropdowns();
             initCytoscape();
             renderMatrix();
@@ -364,6 +368,10 @@
         }
 
         function initDropdowns() {
+            const allOpt = document.getElementById('opt-all-nodes');
+            if (allOpt && Array.isArray(bundle.nodes)) {
+                allOpt.textContent = `Unified Ecosystem (All ${bundle.nodes.length} Nodes)`;
+            }
             const vSelect = document.getElementById('view-select');
             bundle.views.forEach(v => {
                 const opt = document.createElement('option');

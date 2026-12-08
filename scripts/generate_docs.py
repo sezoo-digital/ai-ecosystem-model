@@ -29,7 +29,7 @@ from common import (
 
 configure_utf8_stdio()
 
-INTRO_TEMPLATE = PROJECT_ROOT / "templates" / "model_introduction.md"
+INTRO_TEMPLATE = PROJECT_ROOT / "templates" / "model_header.md"
 OUTPUT_FILE = PROJECT_ROOT / "docs" / "model.md"
 
 
@@ -151,7 +151,8 @@ def build_full_unified_mermaid(model):
         nodes_by_cluster.setdefault(n.get("cluster", "root"), []).append(n)
         
     for cid, nodes in nodes_by_cluster.items():
-        clabel = clusters[cid]["label"] if cid in clusters else cid
+        raw_clabel = clusters[cid]["label"] if cid in clusters else cid
+        clabel = html.escape(raw_clabel, quote=True)
         lines.append(f'    subgraph {cid} ["{clabel}"]')
         for n in nodes:
             shape_code = format_node_shape(n["id"], n["label"], n.get("sublabel", ""), n.get("kind", "organisation"))

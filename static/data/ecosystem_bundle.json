@@ -3357,5 +3357,12 @@
       "governance",
       "technical"
     ]
-  }
+  },
+  "opev_kinds": [
+    "algedonic_signal",
+    "data_flow",
+    "governance_control",
+    "protocol_call",
+    "statutory_mandate"
+  ]
 }
