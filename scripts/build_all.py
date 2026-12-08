@@ -33,6 +33,8 @@ inquiry_docs = [str(p) for p in INQUIRIES_DIR.glob("*.md")] if INQUIRIES_DIR.exi
 PIPELINE = [
         ("Ecosystem & Cybernetic Validation", "validate_ecosystem.py", 
          [str(MODEL_FILE), str(SCHEMA_FILE)] + (["--refs"] + inquiry_docs if inquiry_docs else [])),
+         *([("Inquiry Claim-Ledger Structure", "validate_inquiry_claims.py",
+             [str(MODEL_FILE)] + inquiry_docs)] if inquiry_docs else []),
         ("Standing Inquiry Regression Analysis", "analyze_ecosystem.py", [str(MODEL_FILE), "all"]),
         ("Master Documentation Portal",      "generate_docs.py", []),
         ("Viewer Data Bundle Export",         "export_viewer_data.py", []),
@@ -71,45 +73,40 @@ def validate_inquiries():
         except Exception as e:
             print(f"  [WARN] Could not parse frontmatter in {md_file.name}: {e}")
 
-
 def generate_json_schema(env):
-    """Compiles ai_ecosystem_schema.yaml to schema/ai_ecosystem.json for IDE autocomplete."""
+    """Compile ai_ecosystem_schema.yaml to schema/ai_ecosystem.json for IDE autocomplete.
+
+    Needs the optional `linkml` package. If it is missing, warn and keep the committed
+    file instead of failing the build.
+    """
     print("\n[BUILD] IDE Autocomplete Schema (gen-json-schema)...")
     step_start = time.time()
-    
-    # Platform-agnostic module call using current python interpreter
-    cmd = [sys.executable, "-m", "linkml.generators.jsonschemagen", str(SCHEMA_FILE)]
-    
-    result = subprocess.run(
-        cmd,
-        cwd=str(PROJECT_ROOT),
-        env=env,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace"
-    )
 
-    if result.returncode != 0:
-        # Fallback to direct CLI name if module path differs
-        result = subprocess.run(
-            ["gen-json-schema", str(SCHEMA_FILE)],
-            cwd=str(PROJECT_ROOT),
-            env=env,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace"
-        )
+    attempts = [
+        [sys.executable, "-m", "linkml.generators.jsonschemagen", str(SCHEMA_FILE)],
+        ["gen-json-schema", str(SCHEMA_FILE)],  # CLI entry point, if the module path differs
+    ]
+    result = None
+    for cmd in attempts:
+        try:
+            result = subprocess.run(
+                cmd, cwd=str(PROJECT_ROOT), env=env, capture_output=True,
+                text=True, encoding="utf-8", errors="replace",
+            )
+        except FileNotFoundError:
+            continue  # executable not installed; try the next option
+        if result.returncode == 0 and result.stdout.strip():
+            break
 
-    if result.returncode != 0:
-        print(f"  [WARN] Could not compile JSON schema: {result.stderr.strip()[:160]}")
+    if result is None or result.returncode != 0 or not result.stdout.strip():
+        reason = (result.stderr.strip()[:160] or "no output") if result else "linkml is not installed"
+        print(f"  [WARN] Could not compile JSON schema ({reason}); keeping existing schema/ai_ecosystem.json")
         return
 
     JSON_SCHEMA_FILE.write_text(result.stdout, encoding="utf-8")
     print(f"  [OK] Generated schema/ai_ecosystem.json ({len(result.stdout)} bytes)")
     print(f"  [OK] Completed in {time.time() - step_start:.2f}s")
-
+    
 
 def main():
     print("=" * 60)
@@ -129,6 +126,8 @@ def main():
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONUTF8"] = "1"
     env["PYTHONPATH"] = str(SCRIPT_DIR)
+
+    validate_inquiries()   # fail on unknown active_nodes before generating anything
 
     start_time = time.time()
 
@@ -161,29 +160,8 @@ def main():
             print(f"  {line}")
         print(f"  [OK] Completed in {time.time() - step_start:.2f}s")
 
-    # Verify optional claim-evidence ledgers; this does not assess semantic truth.
-    if inquiry_docs:
-        result = subprocess.run(
-            [sys.executable, str(SCRIPT_DIR / "validate_inquiry_claims.py"),
-             str(MODEL_FILE)] + inquiry_docs,
-            cwd=str(PROJECT_ROOT), env=env, capture_output=True,
-            text=True, encoding="utf-8", errors="replace"
-        )
-        print(result.stdout, end="")
-        if result.returncode != 0:
-            print(result.stderr, file=sys.stderr, end="")
-            sys.exit(1)
-
-    for line in result.stdout.strip().splitlines():
-                print(f"  {line}")
-            
-    print(f"  [OK] Completed in {time.time() - step_start:.2f}s")
-
     # Call the new generator here:
     generate_json_schema(env)
-
-    # Run inquiry referential check
-    validate_inquiries()
 
     print("\n" + "=" * 60)
     print(f"[SUCCESS] All artifacts generated in {time.time() - start_time:.2f}s")

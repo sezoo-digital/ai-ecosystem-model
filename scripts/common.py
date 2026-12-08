@@ -36,6 +36,15 @@ DOMAIN_MERMAID_CLASS = {
     "default":    "default",
 }
 
+# Mirrored from the Node/Edge `rules` in the LinkML schema; tests/test_schema_rules.py keeps them in sync.
+NO_EVOLUTION_KINDS = frozenset({
+    "public_authority", "statutory_authority", "private_oversight_body", "person", "threat_actor"})
+NO_MARKET_RELATIONS = frozenset({
+    "statutory_mandate", "governance_control", "liability_exposure", "physical_constraint",
+    "adversarial_attack", "impact", "data_flow", "algedonic_signal"})
+NEEDS_NORMATIVE_RELATIONS = frozenset({"statutory_mandate", "governance_control", "contractual_term"})
+
+
 # Channel-type relations for which operational_evidence is meaningful (mirrors schema rules)
 OPEV_KINDS = {
     "statutory_mandate",

@@ -5,6 +5,7 @@ Covers what plain LinkML validation does not: relational checks (min <= max, loo
 frame completeness, algedonic wiring, orphans) plus the schema's conditional rules, which are
 re-implemented here so the checks run without the linkml package.
 Usage: python validate_ecosystem.py [model.yaml] [schema.yaml] [--refs doc.md ...]
+Defaults: model/ai_ecosystem.yaml and schema/ai_ecosystem_schema.yaml (from any directory).
 
 --refs also checks inquiry pages or other documents against the model:
   - every node/edge/loop/frame/view id (N_*, E_*, L_*, F_*, V_*) must exist (errors; old v2 ids get a hint)
@@ -22,7 +23,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from common import OPEV_KINDS
+from common import (MODEL_FILE, NEEDS_NORMATIVE_RELATIONS, NO_EVOLUTION_KINDS, NO_MARKET_RELATIONS, OPEV_KINDS, SCHEMA_FILE)
 
 _args = sys.argv[1:]
 ref_docs = []
@@ -30,8 +31,10 @@ if "--refs" in _args:
     _i = _args.index("--refs")
     ref_docs = _args[_i + 1:]
     _args = _args[:_i]
-model_path = _args[0] if len(_args) > 0 else "ai_ecosystem.yaml"
-schema_path = _args[1] if len(_args) > 1 else "ai_ecosystem_schema.yaml"
+    if not ref_docs:
+        sys.exit("--refs needs at least one document path")
+model_path = _args[0] if len(_args) > 0 else str(MODEL_FILE)
+schema_path = _args[1] if len(_args) > 1 else str(SCHEMA_FILE)
 M = yaml.safe_load(open(model_path, encoding="utf-8"))
 S = yaml.safe_load(open(schema_path, encoding="utf-8"))
 enums = {k: set(v["permissible_values"]) for k, v in S["enums"].items()}
@@ -57,7 +60,7 @@ for label, items in (("node", M["nodes"]), ("edge", M["edges"]), ("cluster", M["
         err(f"duplicate {label} ids: {dup}")
 
 # ---------------- nodes ----------------
-no_evo = {"public_authority", "statutory_authority", "private_oversight_body", "person", "threat_actor"}
+no_evo = NO_EVOLUTION_KINDS
 node_enum_slots = {
     "kind": "NodeKindEnum", "evolution_stage": "EvolutionStageEnum", "jurisdictions": "JurisdictionEnum",
     "regime_types": "RegimeTypeEnum", "eu_ai_act_roles": "EuAiActRoleEnum",
@@ -80,9 +83,9 @@ for n in M["nodes"]:
         err(f"{w}: evolution_stage not allowed for kind {n['kind']}")
 
 # ---------------- edges ----------------
-no_market = {"statutory_mandate", "governance_control", "liability_exposure", "physical_constraint",
-             "adversarial_attack", "impact", "data_flow", "algedonic_signal"}
-needs_norm = {"statutory_mandate", "governance_control", "contractual_term"}
+no_market = NO_MARKET_RELATIONS
+needs_norm = NEEDS_NORMATIVE_RELATIONS
+
 # Channel-type relations: OPEV_KINDS imported from common.py
 opev_kinds = OPEV_KINDS
 deg = Counter()

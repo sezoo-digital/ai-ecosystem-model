@@ -201,14 +201,14 @@ flowchart LR
 | | `custom_built` | Bespoke, differentiated implementations or rare capital assets (e.g. ASML lithography) |
 | | `product` | Standardized, commercially packaged software or hardware products |
 | | `commodity` | Ubiquitous utility or open commons (zero-marginal cost) |
-| **`power_asymmetry`** | `supplier_dominant` | Supplier dictates pricing, access, and terms (seller's market) |
-| | `buyer_dominant` | Buyer dictates terms and performance specifications (buyer's market) |
+| **`power_asymmetry`** | `source_dominant` | The edge's source dictates terms |
+| | `target_dominant` | The edge's target dictates terms |
 | | `balanced` | Bilateral commercial parity |
-| | `captive` | Downstream participant is structurally trapped with near-zero alternative options |
 | **`switching_cost`** | `prohibitive` | Switching requires full architectural, physical, or legal refactoring |
 | | `high` | Switching requires extensive re-indexing, prompt re-tuning, and workflow rebuilding |
 | | `moderate` | Standard multi-cloud or modular API adaptation effort |
 | | `low` | Commoditized, drop-in replacement (e.g. OpenAI-compatible open-weight endpoints) |
+Captivity = `source_dominant` or `target_dominant` paired with `high` or `prohibitive` switching cost.
 
 </details>
 

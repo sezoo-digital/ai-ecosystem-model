@@ -121,6 +121,7 @@ def build_notation_table():
 | `-. 'label' .->` | `physical_constraint` | Hard physical limits: power grid capacity, transformer delays, fab throughput |
 | `-. '⚡ label' .->` | `adversarial_attack` | Hostile prompt injection, jailbreaking, data poisoning, credential theft |
 | `-. 'label' .->` | `contractual_term` | Contractual liability carve-outs, ToS 'AS-IS' disclaimers |
+| `-->|'label'|` | `impact` | Real-world effect of an operation on an affected party (harm or benefit); liability and redress are separate relations |
 | `-->|'label'|` | `protocol_call` | Technical protocols (A2E, MIP, A2T via MCP, A2A) |
 | `-->|'label'|` | `data_flow` | Telemetry traces, prompt context (RAG), model weights, evidence logs |
 
@@ -132,14 +133,15 @@ def build_notation_table():
 | | `custom_built` | Bespoke, differentiated implementations or rare capital assets (e.g. ASML lithography) |
 | | `product` | Standardized, commercially packaged software or hardware products |
 | | `commodity` | Ubiquitous utility or open commons (zero-marginal cost) |
-| **`power_asymmetry`** | `supplier_dominant` | Supplier dictates pricing, access, and terms (seller's market) |
-| | `buyer_dominant` | Buyer dictates terms and performance specifications (buyer's market) |
+| **`power_asymmetry`** | `source_dominant` | The edge's source dictates terms |
+| | `target_dominant` | The edge's target dictates terms |
 | | `balanced` | Bilateral commercial parity |
-| | `captive` | Downstream participant is structurally trapped with near-zero alternative options |
 | **`switching_cost`** | `prohibitive` | Switching requires full architectural, physical, or legal refactoring |
 | | `high` | Switching requires extensive re-indexing, prompt re-tuning, and workflow rebuilding |
 | | `moderate` | Standard multi-cloud or modular API adaptation effort |
-| | `low` | Commoditized, drop-in replacement (e.g. OpenAI-compatible open-weight endpoints) |"""
+| | `low` | Commoditized, drop-in replacement (e.g. OpenAI-compatible open-weight endpoints) |
+
+Captivity = `source_dominant` or `target_dominant` paired with `high` or `prohibitive` switching cost."""
 
 def build_full_unified_mermaid(model):
     lines = ["flowchart TB", *mermaid_class_defs(), ""]

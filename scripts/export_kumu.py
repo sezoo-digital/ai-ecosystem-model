@@ -115,7 +115,7 @@ def main():
             "Polarity": polarity,
             "Affects": affects or "None",
             "Normative Status": normative or "None",
-            "Delay": delay or "Immediate",
+            "Delay": delay or "Not specified",
             "description": f"Kind: {rkind} | Polarity: {polarity}" + (f" | Affects: {affects}" if affects else "")
         }
 

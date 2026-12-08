@@ -3,6 +3,14 @@ name: Validate Model & PR
 on:
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
@@ -10,25 +18,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install Dependencies
-        run: pip install pyyaml linkml
+      - name: Install Python dependencies
+        run: python -m pip install pyyaml linkml
 
-      - name: Run Master Model Pipeline (Validation, Integrity & Exporters)
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Model pipeline (validation, inquiry refs, claim ledgers, exports)
         run: python scripts/build_all.py
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
           cache: npm
 
-      - name: Install Node Dependencies
+      - name: Install Node dependencies
         run: npm ci
 
-      - name: Test Docusaurus Build
+      - name: Build Docusaurus site
         run: npm run build

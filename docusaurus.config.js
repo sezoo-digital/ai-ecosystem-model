@@ -14,7 +14,8 @@ const config = {
   baseUrl: '/',
 
   // GitHub pages deployment configuration
-  organizationName: 'Sezoo',
+  // GitHub org that owns the repo (not the legal company name, which is "Sezoo")
+  organizationName: 'sezoo-digital',
   projectName: 'ai-ecosystem-model',
   trailingSlash: false,
 
@@ -31,6 +32,7 @@ const config = {
   themes: ['@docusaurus/theme-mermaid'],
 
   plugins: [
+    /** @type {import('@docusaurus/types').PluginModule} */
     function disableWebpackDevServerClientPlugin() {
       return {
         name: 'disable-webpack-dev-server-client',
@@ -132,11 +134,11 @@ const config = {
             items: [
               {
                 label: 'GitHub Repository',
-                href: 'https://github.com/Sezoo/ai-ecosystem-model',
+                href: 'https://github.com/sezoo-digital/ai-ecosystem-model',
               },
               {
                 label: 'Licence & Attribution',
-                to: '/license', 
+                to: '/license',
               },
             ],
           },
