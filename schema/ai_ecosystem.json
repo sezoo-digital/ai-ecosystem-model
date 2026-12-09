@@ -422,6 +422,13 @@
                         "null"
                     ]
                 },
+                "as_of": {
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "confidence": {
                     "anyOf": [
                         {

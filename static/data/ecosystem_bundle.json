@@ -598,7 +598,8 @@
       "cardinality_log10_max": 5.0,
       "cardinality_unit": "instances",
       "properties": {
-        "compliance": "Art. 12 record-keeping"
+        "compliance": "Art. 12 record-keeping",
+        "provenance_scope": "Captures delegation chain (PROV-O via IdP) and action authorisation (Guardrail); frequently lacks reasoning and source-snapshot lineage (CRMinf/DCAT) from RAG"
       },
       "ashby_variety": "10^4–10^5 instances",
       "vsm_roles": {
@@ -738,7 +739,8 @@
       "cardinality_log10_max": 6.0,
       "cardinality_unit": "instances",
       "properties": {
-        "coala_memory_type": "Semantic memory (factual and document knowledge)"
+        "coala_memory_type": "Semantic memory (factual and document knowledge)",
+        "epistemic_risk": "Flat vector retrieval conflates asserted facts with unverified claims and lacks dataset/snapshot lineage (DCAT) or belief-revision tracking (CRMinf)"
       },
       "ashby_variety": "10^5–10^6 instances",
       "vsm_roles": {}
@@ -2047,7 +2049,7 @@
       "label": "RAG semantic retrieval & working context (CoALA)",
       "relation_kind": "data_flow",
       "polarity": "positive",
-      "affects": "agent working-context grounding",
+      "affects": "agent working-context grounding and epistemic validity",
       "domains": [
         "technical"
       ],
@@ -2454,7 +2456,9 @@
         "N_ENTERPRISE",
         "N_IDP",
         "N_TOOL_GATEWAY",
-        "N_AFFECTED_PARTY"
+        "N_AFFECTED_PARTY",
+        "N_AGENT",
+        "N_KNOWLEDGE_STORE"
       ],
       "direction": "lr"
     },

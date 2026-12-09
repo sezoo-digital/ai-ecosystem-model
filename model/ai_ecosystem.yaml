@@ -341,6 +341,7 @@ nodes:
     cardinality_unit: instances
     properties:
       compliance: "Art. 12 record-keeping"
+      provenance_scope: "Captures delegation chain (PROV-O via IdP) and action authorisation (Guardrail); frequently lacks reasoning and source-snapshot lineage (CRMinf/DCAT) from RAG"
 
   - id: N_OBSERVE
     label: "Observability & Evals Engine"
@@ -416,6 +417,7 @@ nodes:
     cardinality_unit: instances
     properties:
       coala_memory_type: "Semantic memory (factual and document knowledge)"
+      epistemic_risk: "Flat vector retrieval conflates asserted facts with unverified claims and lacks dataset/snapshot lineage (DCAT) or belief-revision tracking (CRMinf)"
 
   - id: N_HUMAN_USER
     label: "Human Task Delegator & Overseer"
@@ -579,7 +581,7 @@ edges:
   - {id: E_IDP_TO_AGENT_A2E, from: N_IDP, to: N_AGENT, label: "A2E workload identity delegation (OAuth/OIDC)", relation_kind: protocol_call, protocol_plane: a2e, polarity: positive, affects: "agent delegated authority"}
   - {id: E_ISV_TO_AGENT_INIT, from: N_ISV_PRODUCT, to: N_AGENT, label: "Initiates autonomous loop", relation_kind: data_flow, polarity: positive, affects: "agent task activation"}
   - {id: E_AGENT_TO_MODEL_MIP, from: N_AGENT, to: N_FRONTIER_MODEL, label: "MIP inference API (tokens & directives)", relation_kind: protocol_call, protocol_plane: mip, polarity: positive, affects: "agent reasoning capability", power_asymmetry: target_dominant, switching_cost: high}
-  - {id: E_AGENT_TO_KNOWLEDGE_RAG, from: N_AGENT, to: N_KNOWLEDGE_STORE, label: "RAG semantic retrieval & working context (CoALA)", relation_kind: data_flow, polarity: positive, affects: "agent working-context grounding"}
+  - {id: E_AGENT_TO_KNOWLEDGE_RAG, from: N_AGENT, to: N_KNOWLEDGE_STORE, label: "RAG semantic retrieval & working context (CoALA)", relation_kind: data_flow, polarity: positive, affects: "agent working-context grounding and epistemic validity"}
   - {id: E_AGENT_TO_AGENT_A2A, from: N_AGENT, to: N_AGENT, label: "A2A multi-agent delegation & peer protocol", relation_kind: protocol_call, protocol_plane: a2a, polarity: positive, affects: "multi-agent task capacity"}
   - {id: E_AGENT_TO_OBSERVE, from: N_AGENT, to: N_OBSERVE, label: "Traces & LLM evaluation metrics", relation_kind: data_flow, polarity: positive, affects: "evaluation evidence"}
   - {id: E_OBSERVE_TO_ENT_FINOPS, from: N_OBSERVE, to: N_ENTERPRISE, label: "Real-time cost & token telemetry", relation_kind: data_flow, polarity: positive, affects: "enterprise cost visibility"}
@@ -702,7 +704,7 @@ views:
     title: "Continuing assurance"
     question: "When a certified deployment changes or produces adverse evidence, can reassessment be triggered by credible and independent evidence, and who can rely on the result?"
     relation_kinds: [governance_control, statutory_mandate, data_flow, algedonic_signal, protocol_call]
-    focus_nodes: [N_AUDITOR, N_REGULATOR, N_OBSERVE, N_AUDIT_STORE, N_GUARDRAIL, N_INSURER, N_ENTERPRISE, N_IDP, N_TOOL_GATEWAY, N_AFFECTED_PARTY]
+    focus_nodes: [N_AUDITOR, N_REGULATOR, N_OBSERVE, N_AUDIT_STORE, N_GUARDRAIL, N_INSURER, N_ENTERPRISE, N_IDP, N_TOOL_GATEWAY, N_AFFECTED_PARTY, N_AGENT, N_KNOWLEDGE_STORE]
     direction: lr
   - id: V_SECURITY
     title: "Adversarial surface"

@@ -15,6 +15,7 @@ Defaults: model/ai_ecosystem.yaml and schema/ai_ecosystem_schema.yaml (from any 
 import re
 import sys
 from collections import Counter
+from datetime import date, datetime
 from pathlib import Path
 
 import yaml
@@ -51,6 +52,18 @@ def check_enum(where, value, enum):
             err(f"{where}: '{v}' not in {enum}")
 
 
+def check_iso_date(where, value):
+    if isinstance(value, date) and not isinstance(value, datetime):
+        return
+    if isinstance(value, str):
+        try:
+            date.fromisoformat(value)
+            return
+        except ValueError:
+            pass
+    err(f"{where}: invalid ISO date {value!r} (expected YYYY-MM-DD)")
+
+
 clusters = {c["id"] for c in M["clusters"]}
 nodes = {n["id"]: n for n in M["nodes"]}
 edges = {e["id"]: e for e in M["edges"]}
@@ -77,6 +90,8 @@ for n in M["nodes"]:
     for slot, enum in node_enum_slots.items():
         if slot in n:
             check_enum(f"{w}.{slot}", n[slot], enum)
+    if "as_of" in n:
+        check_iso_date(f"{w}.as_of", n["as_of"])
     if n.get("cardinality_log10_min", 0) > n.get("cardinality_log10_max", 0):
         err(f"{w}: cardinality min > max")
     if n.get("kind") in no_evo and "evolution_stage" in n:
@@ -101,9 +116,12 @@ for e in M["edges"]:
     check_enum(f"{w}.polarity", e.get("polarity"), "PolarityEnum")
     for slot, enum in (("protocol_plane", "ProtocolPlaneEnum"), ("power_asymmetry", "PowerAsymmetryEnum"),
                        ("switching_cost", "SwitchingCostEnum"), ("normative_status", "NormativeStatusEnum"),
-                       ("delay", "DelayEnum"), ("operational_evidence", "OperationalEvidenceEnum")):
+                       ("delay", "DelayEnum"), ("operational_evidence", "OperationalEvidenceEnum"),
+                       ("confidence", "ConfidenceEnum")):
         if slot in e:
             check_enum(f"{w}.{slot}", e[slot], enum)
+    if "as_of" in e:
+        check_iso_date(f"{w}.as_of", e["as_of"])
     # Validate edge-level jurisdictions if present
     if "jurisdictions" in e:
         check_enum(f"{w}.jurisdictions", e["jurisdictions"], "JurisdictionEnum") 

@@ -99,6 +99,7 @@ When an inquiry reveals a broken path (e.g., no recourse upstream of an enterpri
 * **[Continuing Assurance](./inquiries/inq-continuing-assurance.md):** How approvals remain trustworthy as systems drift and how permissions are revoked.
 * **[Where Are AI Agents?](./inquiries/inq-where-are-agents.md):** Why an AI Agent is an emergent cybernetic loop across nodes rather than an atomic node.
 * **[Governance to Runtime Control](./inquiries/inq-governance-runtime-control.md):** How operational evidence reaches governance and where runtime enforcement authority sits.
+* **[Agent Reasoning Provenance](./inquiries/inq-agent-reasoning-provenance.md):** Why delegation logs and action trails still miss semantic-memory and reasoning lineage.
 * **[Australian AI Governance & Sovereign Hosting](./inquiries/inq-australian-ai-governance.md):** Cybernetic assessment of proposed frontier AI safety and sovereign hosting regimes.
 
 Visit the **[Sense-Making Inquiries](./inquiries)** section to explore the library, or review **[Evidence Grounding for Inquiry Claims](./inquiry-claim-evidence.md)** for statement-level provenance rules.

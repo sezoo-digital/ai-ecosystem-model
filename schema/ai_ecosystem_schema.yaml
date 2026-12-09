@@ -145,6 +145,7 @@ classes:
       - jurisdictions
       - confidence
       - sources
+      - as_of
     slot_usage:
       from_node:
         range: Node
@@ -371,6 +372,7 @@ slots:
     description: "The inquiry this view exists to answer."
   as_of:
     range: date
+    description: "ISO date (YYYY-MM-DD) when the metadata, node, or edge claim was verified."
   from_node:
     alias: from
     range: Node

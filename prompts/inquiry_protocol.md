@@ -41,6 +41,10 @@ When evaluating inquiries or script outputs (e.g. from `analyze_ecosystem.py`), 
    - When answering, synthesize across the model's three core domains: **Economic** (capital/incentives), **Governance** (statutory liability/oversight), and **Technical** (protocols/state/runtimes).
    - Leverage the embedded theoretical frameworks: Stafford Beer's Viable System Model (VSM Systems 1–5), CoALA cognitive architecture, and standards and governance frameworks (NIST, EU, ISO, IEEE, IETF, etc.).
 
+4. **Layer Isolation & Graph Minimalism:**
+   - Maintain a hard boundary between **Asserted Empirical Topology** (`clusters`, `nodes`, `edges` in `model/ai_ecosystem.yaml`) and **Analytical Projections** (`loops`, `frames`, `views`, and `docs/inquiries/*.md`).
+   - Only propose adding a node or edge to `model/ai_ecosystem.yaml` when (a) the mechanism empirically exists today, and (b) it participates in at least one `view`, `frame`, or feedback `loop`. Keep prospective policies, hypothetical scenarios, and counterfactual tests inside inquiry prose or `:::tension` Mermaid diagrams rather than committing unverified edges.
+
 ---
 
 ## 2. Interaction Lifecycle

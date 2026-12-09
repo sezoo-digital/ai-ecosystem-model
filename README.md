@@ -32,7 +32,7 @@ To explore a new question or generate an inquiry page:
 5. If the analysis (response) is sound, then 
    1. prompt the AI: *"Draft the inquiry artifact."* 
    2. Save the output to `docs/inquiries/<inquiry-id>.md` and submit a Pull Request.
-6. If the analysis shows that there is a gap, then flag an update request as an issue. 
+6. If the analysis shows that there is a genuine `Type 2` gap (an empirically existing mechanism omitted from the model that participates in at least one `view`, `frame`, or feedback `loop`), flag an update request as an issue. Keep prospective policies or hypothetical scenarios in inquiry artifacts rather than adding speculative edges to `model/ai_ecosystem.yaml`.
 
 **WARNING:** Be careful with step 3, some AI prompt dialogues struggle with attached YAML files and get caught in a loop (Google Gemini can do this at times). If in doubt, paste/post the content of the file(s) in the prompt within "fences"  - a sequence of three back ticks placed at the start of a line. 
 

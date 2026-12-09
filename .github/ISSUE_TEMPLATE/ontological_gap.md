@@ -20,4 +20,6 @@ What real-world dynamic could not be cleanly expressed? Cite the evidence (law, 
 - Edge: from, to, relation_kind, polarity, affects, plus normative_status (mandates, controls, contracts) or protocol_plane (protocol calls)
 
 ### Impact assessment
-Does this break existing concepts, views or inquiries, or just expand the graph?
+- Does this mechanism empirically exist today (not a prospective or counterfactual scenario)?
+- Which existing `view`, `frame`, or feedback `loop` will it participate in?
+- Does this break existing concepts, views or inquiries, or just expand the graph?
