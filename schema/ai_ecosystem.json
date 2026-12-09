@@ -423,6 +423,7 @@
                     ]
                 },
                 "as_of": {
+                    "description": "ISO date (YYYY-MM-DD) when the metadata, node, or edge claim was verified.",
                     "format": "date",
                     "type": [
                         "string",
@@ -651,6 +652,7 @@
             "description": "Model-level provenance and descriptive headers.",
             "properties": {
                 "as_of": {
+                    "description": "ISO date (YYYY-MM-DD) when the metadata, node, or edge claim was verified.",
                     "format": "date",
                     "type": [
                         "string",
@@ -723,6 +725,7 @@
             },
             "properties": {
                 "as_of": {
+                    "description": "ISO date (YYYY-MM-DD) when the metadata, node, or edge claim was verified.",
                     "format": "date",
                     "type": [
                         "string",

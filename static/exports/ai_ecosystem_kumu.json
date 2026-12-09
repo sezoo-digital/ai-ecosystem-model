@@ -444,7 +444,8 @@
       "Cluster": "2. Application & Agent Domain",
       "Cluster ID": "cluster_product",
       "Evolution Stage": "product",
-      "Compliance": "Art. 12 record-keeping"
+      "Compliance": "Art. 12 record-keeping",
+      "Provenance Scope": "Captures delegation chain (PROV-O via IdP) and action authorisation (Guardrail); frequently lacks reasoning and source-snapshot lineage (CRMinf/DCAT) from RAG"
     },
     {
       "id": "N_OBSERVE",
@@ -548,7 +549,8 @@
       "Cluster": "3. Enterprise Deployer & Principal Domain",
       "Cluster ID": "cluster_client",
       "Evolution Stage": "product",
-      "CoALA Memory Type": "Semantic memory (factual and document knowledge)"
+      "CoALA Memory Type": "Semantic memory (factual and document knowledge)",
+      "Epistemic Risk": "Flat vector retrieval conflates asserted facts with unverified claims and lacks dataset/snapshot lineage (DCAT) or belief-revision tracking (CRMinf)"
     },
     {
       "id": "N_HUMAN_USER",
@@ -1970,10 +1972,10 @@
       ],
       "Protocol Plane": "NONE",
       "Polarity": "positive",
-      "Affects": "agent working-context grounding",
+      "Affects": "agent working-context grounding and epistemic validity",
       "Normative Status": "None",
       "Delay": "Not specified",
-      "description": "Kind: data_flow | Polarity: positive | Affects: agent working-context grounding",
+      "description": "Kind: data_flow | Polarity: positive | Affects: agent working-context grounding and epistemic validity",
       "Operational Evidence": "Not assessed"
     },
     {

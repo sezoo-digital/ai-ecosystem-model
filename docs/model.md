@@ -108,7 +108,7 @@ flowchart TB
     classDef tech fill:#E6F7FF,stroke:#1890FF,stroke-width:2px;
     classDef default fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px;
 
-    subgraph cluster_regulatory ["0. Jurisdictional, Capital & Regulatory Sphere"]
+    subgraph cluster_regulatory ["0. Jurisdictional, Capital &amp; Regulatory Sphere"]
         N_REGULATOR{{"Statutory &amp; Trade Authorities<br/><small><i>EU AI Office &amp; national authorities, FTC/state AGs, BIS export controls, China CAC, UK &amp; APAC regulators</i></small>"}}:::gov
         N_STANDARDS_BODY(["Standards Setting Organisations<br/><small><i>ISO/IEC JTC 1/SC 42, NIST, CEN-CENELEC, IEEE</i></small>"]):::gov
         N_SAFETY_INSTITUTE{{"AI Safety &amp; Security Institutes<br/><small><i>US CAISI (formerly AISI), UK AI Security Institute, Japan AISI, frontier evaluators</i></small>"}}:::gov
@@ -120,7 +120,7 @@ flowchart TB
         N_CIVIL_SOCIETY["Civil Society, Researchers &amp; Media<br/><small><i>NGOs, journalists, academic researchers, incident databases, advocacy groups</i></small>"]:::gov
     end
 
-    subgraph cluster_supply ["1. Upstream Silicon, Energy, Cloud, Data & Model Supply"]
+    subgraph cluster_supply ["1. Upstream Silicon, Energy, Cloud, Data &amp; Model Supply"]
         N_SILICON["Leading-Edge Silicon &amp; Lithography<br/><small><i>ASML (EUV), TSMC (foundry), Nvidia, HBM memory</i></small>"]:::econ
         N_ENERGY_GRID["Energy Grids &amp; Power Generation<br/><small><i>Nuclear PPAs, substation transformers, cooling</i></small>"]:::econ
         N_TRAIN["Training Compute Campuses<br/><small><i>Mega data centers, GW-scale cluster fabric, power substations</i></small>"]:::econ
@@ -131,7 +131,7 @@ flowchart TB
         N_OPEN_MODEL(["Open-Weight Model Commons<br/><small><i>Commoditised weights, distilled checkpoints, local runtimes</i></small>"]):::econ
     end
 
-    subgraph cluster_product ["2. Application & Agent Domain"]
+    subgraph cluster_product ["2. Application &amp; Agent Domain"]
         N_ISV_PRODUCT("AI Applications<br/><small><i>Vertical enterprise solutions (legal, medical, finance, ops) and consumer apps</i></small>"):::econ
         N_AGENT("Agent Runtime<br/><small><i>Plan-act loop: reasoning, tool use, working and episodic state</i></small>"):::tech
         N_GUARDRAIL[["Policy &amp; Guardrail Kernel<br/><small><i>Least privilege, pre-execution authorisation, kill switch, scope limits</i></small>"]]:::gov
@@ -139,7 +139,7 @@ flowchart TB
         N_OBSERVE("Observability &amp; Evals Engine<br/><small><i>Continuous evaluation, traces, cost telemetry</i></small>"):::gov
     end
 
-    subgraph cluster_client ["3. Enterprise Deployer & Principal Domain"]
+    subgraph cluster_client ["3. Enterprise Deployer &amp; Principal Domain"]
         N_ENTERPRISE["Enterprise Deployer<br/><small><i>Legal principal and economic sponsor</i></small>"]:::gov
         N_AI_GOVERNANCE["Enterprise AI Governance Function<br/><small><i>AI risk committee, management-system owner, horizon scanning</i></small>"]:::gov
         N_IDP[["Enterprise Identity &amp; Auth (IdP)<br/><small><i>OAuth, OIDC, workload IAM, ephemeral tokens</i></small>"]]:::gov
@@ -147,7 +147,7 @@ flowchart TB
         N_HUMAN_USER(("Human Task Delegator &amp; Overseer<br/><small><i>End user and mandatory human-in-the-loop supervisor</i></small>")):::gov
     end
 
-    subgraph cluster_environment ["4. Execution Environment, Blast Radius & Adversaries"]
+    subgraph cluster_environment ["4. Execution Environment, Blast Radius &amp; Adversaries"]
         N_TOOL_GATEWAY[["Capability &amp; Tool Gateway<br/><small><i>Decoupled tool broker and context provider (MCP)</i></small>"]]:::gov
         N_TARGET_SYS[("Target Systems &amp; Operational APIs<br/><small><i>Databases, production ERP, financial rails</i></small>")]:::gov
         N_AFFECTED_PARTY(("Affected Individuals &amp; Consumers<br/><small><i>Consumers, employees, citizens</i></small>")):::gov

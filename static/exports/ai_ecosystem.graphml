@@ -27,6 +27,7 @@
   <key for="node" id="d_prop_cost_type" attr.name="cost_type" attr.type="string"/>
   <key for="node" id="d_prop_enforcement_powers" attr.name="enforcement_powers" attr.type="string"/>
   <key for="node" id="d_prop_environmental_impact" attr.name="environmental_impact" attr.type="string"/>
+  <key for="node" id="d_prop_epistemic_risk" attr.name="epistemic_risk" attr.type="string"/>
   <key for="node" id="d_prop_evolution_note" attr.name="evolution_note" attr.type="string"/>
   <key for="node" id="d_prop_financing_role" attr.name="financing_role" attr.type="string"/>
   <key for="node" id="d_prop_geopolitical_exposure" attr.name="geopolitical_exposure" attr.type="string"/>
@@ -41,6 +42,7 @@
   <key for="node" id="d_prop_market_role" attr.name="market_role" attr.type="string"/>
   <key for="node" id="d_prop_physical_bottleneck" attr.name="physical_bottleneck" attr.type="string"/>
   <key for="node" id="d_prop_pricing_model" attr.name="pricing_model" attr.type="string"/>
+  <key for="node" id="d_prop_provenance_scope" attr.name="provenance_scope" attr.type="string"/>
   <key for="node" id="d_prop_reassessment_authority" attr.name="reassessment_authority" attr.type="string"/>
   <key for="node" id="d_prop_red_team_role" attr.name="red_team_role" attr.type="string"/>
   <key for="node" id="d_prop_regulatory_note" attr.name="regulatory_note" attr.type="string"/>
@@ -660,6 +662,7 @@
           <data key="d_card_max">5.0</data>
           <data key="d_card_unit">instances</data>
           <data key="d_prop_compliance">Art. 12 record-keeping</data>
+          <data key="d_prop_provenance_scope">Captures delegation chain (PROV-O via IdP) and action authorisation (Guardrail); frequently lacks reasoning and source-snapshot lineage (CRMinf/DCAT) from RAG</data>
           <data key="d_graphics">
             <y:ShapeNode>
               <y:Geometry width="230" height="75"/>
@@ -808,6 +811,7 @@
           <data key="d_card_max">6.0</data>
           <data key="d_card_unit">instances</data>
           <data key="d_prop_coala_memory_type">Semantic memory (factual and document knowledge)</data>
+          <data key="d_prop_epistemic_risk">Flat vector retrieval conflates asserted facts with unverified claims and lacks dataset/snapshot lineage (DCAT) or belief-revision tracking (CRMinf)</data>
           <data key="d_graphics">
             <y:ShapeNode>
               <y:Geometry width="230" height="75"/>
@@ -2395,7 +2399,7 @@
       <data key="d_edge_relation_kind">data_flow</data>
       <data key="d_edge_protocol_plane">NONE</data>
       <data key="d_edge_polarity">positive</data>
-      <data key="d_edge_affects">agent working-context grounding</data>
+      <data key="d_edge_affects">agent working-context grounding and epistemic validity</data>
       <data key="d_edge_normative"></data>
       <data key="d_edge_delay"></data>
       <data key="d_edge_asym"></data>
