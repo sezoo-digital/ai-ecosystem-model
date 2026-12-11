@@ -24,6 +24,26 @@ An example of the kind of question we want the model to help answer and understa
 
 ### Contributing Inquiries & Sense-Making Pages
 
+For a reproducible model-level jurisdiction check, run:
+
+```sh
+python scripts/analyze_ecosystem.py projection --jurisdiction apac --from N_REGULATOR --to N_FRONTIER_LAB --json
+```
+
+The `projection` query accepts `eu`, `us`, `china`, `uk`, or `apac`, with optional
+`--from` and `--to` node filters. It reports matching edges as `included`,
+`excluded`, or `ambiguous`, with their scope basis and endpoint scope.
+Unscoped edges follow the schema's common-endpoint rule. `global` endpoints
+span the selected regime; `multi_jurisdictional` endpoints alone do not
+identify which regimes they span. When an edge declares `jurisdictions`, that
+edge scope determines its status even if an endpoint omits the selected regime;
+`endpoint_scopes` still reports the endpoints' scope for interpretation. An
+explicit empty or `multi_jurisdictional` edge scope is ambiguous. Results
+describe model scope, not observed operation.
+`apac` spans several countries: a result is a model
+projection, not evidence of Australian legal applicability. Standing inquiries
+retain their whole-model behavior.
+
 To explore a new question or generate an inquiry page:
 1. Open your LLM environment of choice (e.g., Google AI Studio, Claude, ChatGPT etc.).
 2. Load the system instructions from [`prompts/inquiry_protocol.md`](./prompts/inquiry_protocol.md).
